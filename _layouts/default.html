@@ -315,7 +315,7 @@
       <div class="cli-output" id="cli-output"></div>
       <div class="cli-input-row">
         <span><span class="t-user">visitor@xtripsy</span><span class="t-dim">:</span><span class="t-path">~</span>$</span>
-        <input type="text" id="cli-input" class="cli-input" placeholder="Type /help, /open/cv, or /chat/email and press Enter..." autocomplete="off" spellcheck="false">
+        <input type="text" id="cli-input" class="cli-input" placeholder="Type /help, /open/cv, /open/github, or /chat/email..." autocomplete="off" spellcheck="false">
       </div>
       <div class="cli-hints">
         <span>Quick:</span>
@@ -323,8 +323,9 @@
         <span class="cli-chip" onclick="runCliCmd('/ls')">/ls</span>
         <span class="cli-chip" onclick="runCliCmd('/open/home')">/open/home</span>
         <span class="cli-chip" onclick="runCliCmd('/open/cv')">/open/cv</span>
-        <span class="cli-chip" onclick="runCliCmd('/open/fluxprime')">/open/fluxprime</span>
-        <span class="cli-chip" onclick="runCliCmd('/chat/discord')">/chat/discord</span>
+        <span class="cli-chip" onclick="runCliCmd('/open/github')">/open/github</span>
+        <span class="cli-chip" onclick="runCliCmd('/open/itch.io')">/open/itch.io</span>
+        <span class="cli-chip" onclick="runCliCmd('/open/linkedin')">/open/linkedin</span>
         <span class="cli-chip" onclick="runCliCmd('/chat/email')">/chat/email</span>
       </div>
     </div>
@@ -380,19 +381,23 @@
     // 5. Floating Interactive CLI Shell
     (function() {
       const baseUrl = window.location.pathname.startsWith('/XTripsy') ? '/XTripsy/' : '{{ "/" | relative_url }}';
+      const emailAddr = 'epoch.aditya.flux@gmail.com';
+      const gmailComposeUrl = '[https://mail.google.com/mail/?view=cm&fs=1&to=](https://mail.google.com/mail/?view=cm&fs=1&to=)' + encodeURIComponent(emailAddr);
+
       const input = document.getElementById('cli-input');
       const output = document.getElementById('cli-output');
       const terminal = document.getElementById('cli-terminal');
       const toggleBtn = document.getElementById('cli-toggle-btn');
 
-      const files = {
+      // Internal portfolio pages (relative to baseUrl)
+      const internalFiles = {
         'home': '',
         'portfolio': '',
         'cv': 'cv.html',
         'unreal': 'pitches/unreal-systems.html',
         'unity': 'pitches/unity-indie.html',
-        'fluxprime': 'tools/fluxPrime.html',
-        'flux-prime': 'tools/fluxPrime.html',
+        'fluxprime': 'tools/fluxPrime/fluxPrime.html',
+        'flux-prime': 'tools/fluxPrime/fluxPrime.html',
         'andalas': 'games/andalas/andalas.html',
         'triple-shift': 'games/triple-shift/tripleshift.html',
         'tripleshift': 'games/triple-shift/tripleshift.html',
@@ -406,9 +411,21 @@
         'criminal': 'games/criminal/criminal.html'
       };
 
+      // External profiles & contact links (opened in a new tab)
+      const externalLinks = {
+        'github': '[https://github.com/XTripsy](https://github.com/XTripsy)',
+        'itch': '[https://aditya-muhammad-ifanrus.itch.io/](https://aditya-muhammad-ifanrus.itch.io/)',
+        'itch.io': '[https://aditya-muhammad-ifanrus.itch.io/](https://aditya-muhammad-ifanrus.itch.io/)',
+        'itchio': '[https://aditya-muhammad-ifanrus.itch.io/](https://aditya-muhammad-ifanrus.itch.io/)',
+        'linkedin': '[https://www.linkedin.com/in/aditya-muhammad-ifanrus-a55948332](https://www.linkedin.com/in/aditya-muhammad-ifanrus-a55948332)',
+        'email': gmailComposeUrl,
+        'gmail': gmailComposeUrl
+      };
+
       const allCommands = [
         '/help', '/ls', '/clear', '/chat/discord', '/chat/email',
-        ...Object.keys(files).map(f => '/open/' + f)
+        ...Object.keys(internalFiles).map(f => '/open/' + f),
+        ...Object.keys(externalLinks).map(f => '/open/' + f)
       ];
 
       let history = [];
@@ -454,6 +471,12 @@
         output.scrollTop = output.scrollHeight;
       }
 
+      function openGmail() {
+        if (navigator.clipboard) navigator.clipboard.writeText(emailAddr);
+        printLine(`<span class="t-user">[OK]</span> Opening Gmail Compose: <a href="${gmailComposeUrl}" target="_blank" rel="noopener">${emailAddr}</a> (copied to clipboard)`);
+        window.open(gmailComposeUrl, '_blank', 'noopener');
+      }
+
       window.runCliCmd = function(raw) {
         const cmd = raw.trim();
         if (!cmd) return;
@@ -471,17 +494,18 @@
         if (lower === '/help' || lower === 'help') {
           printLine(
             `<span class="t-accent">Available Commands:</span>\n` +
-            `  <span class="t-key">/open/&lt;file&gt;</span>   Navigate to a page (e.g. <b>/open/cv</b>, <b>/open/fluxprime</b>, <b>/open/home</b>)\n` +
-            `  <span class="t-key">/ls</span>            List all available portfolio, CV, &amp; pitch pages\n` +
+            `  <span class="t-key">/open/&lt;target&gt;</span> Open any page or social link (e.g. <b>/open/cv</b>, <b>/open/github</b>, <b>/open/itch.io</b>, <b>/open/linkedin</b>)\n` +
+            `  <span class="t-key">/ls</span>            List all internal pages &amp; external profiles\n` +
             `  <span class="t-key">/chat/discord</span>  Copy Discord username (<b>itsadit</b>) to clipboard\n` +
-            `  <span class="t-key">/chat/email</span>    Open Gmail Compose addressed to <b>epoch.aditya.flux@gmail.com</b>\n` +
+            `  <span class="t-key">/chat/email</span>    Open Gmail Compose addressed to <b>${emailAddr}</b>\n` +
             `  <span class="t-key">/clear</span>         Clear terminal output`
           );
         } else if (lower === '/ls' || lower === 'ls') {
           printLine(
-            `<span class="t-accent">Pages &amp; Pitches:</span> home, cv, unreal, unity\n` +
-            `<span class="t-accent">Tools &amp; Games  :</span> fluxprime, andalas, triple-shift, neo-strife, indekos,\n` +
-            `                 fish-and-fish, dgreek-cook, carnifall, duck, criminal`
+            `<span class="t-accent">Pages &amp; Pitches :</span> home, cv, unreal, unity\n` +
+            `<span class="t-accent">Tools &amp; Games   :</span> fluxprime, andalas, triple-shift, neo-strife, indekos,\n` +
+            `                  fish-and-fish, dgreek-cook, carnifall, duck, criminal\n` +
+            `<span class="t-accent">Social &amp; Links  :</span> github, itch.io, linkedin, email`
           );
         } else if (lower === '/clear' || lower === 'clear') {
           output.innerHTML = '';
@@ -489,19 +513,21 @@
           if (navigator.clipboard) navigator.clipboard.writeText('itsadit');
           printLine(`<span class="t-user">[OK]</span> Discord username <span class="t-hl">itsadit</span> copied to clipboard!`);
         } else if (lower === '/chat/email') {
-          const email = 'epoch.aditya.flux@gmail.com';
-          const gmailUrl = '[https://mail.google.com/mail/?view=cm&fs=1&to=](https://mail.google.com/mail/?view=cm&fs=1&to=)' + encodeURIComponent(email);
-          if (navigator.clipboard) navigator.clipboard.writeText(email);
-          printLine(`<span class="t-user">[OK]</span> Opening Gmail Compose: <a href="${gmailUrl}" target="_blank" rel="noopener">${email}</a> (copied to clipboard)`);
-          window.open(gmailUrl, '_blank', 'noopener');
+          openGmail();
         } else if (lower.startsWith('/open/') || lower.startsWith('/open ')) {
           const target = lower.replace(/^\/open[\/\s]+/, '').replace(/\.md$|\.html$/, '').trim();
-          if (target in files) {
-            const dest = baseUrl + files[target];
+          if (target === 'email' || target === 'gmail') {
+            openGmail();
+          } else if (target in externalLinks) {
+            const url = externalLinks[target];
+            printLine(`<span class="t-user">[EXTERNAL]</span> Opening <a href="${url}" target="_blank" rel="noopener">${url}</a>...`);
+            window.open(url, '_blank', 'noopener');
+          } else if (target in internalFiles) {
+            const dest = baseUrl + internalFiles[target];
             printLine(`<span class="t-user">[OPENING]</span> Navigating to <span class="t-path">${dest}</span>...`);
             setTimeout(() => { window.location.href = dest; }, 200);
           } else {
-            printLine(`<span class="t-accent">[404]</span> Target "<b>${target}</b>" not found. Type <span class="t-key">/ls</span> to see available pages.`);
+            printLine(`<span class="t-accent">[404]</span> Target "<b>${target}</b>" not found. Type <span class="t-key">/ls</span> to see available targets.`);
           }
         } else {
           printLine(`<span class="t-accent">[ERR]</span> Unknown command: "${cmd}". Type <span class="t-key">/help</span> for available commands.`);
