@@ -381,8 +381,9 @@
     // 5. Floating Interactive CLI Shell
     (function() {
       const baseUrl = window.location.pathname.startsWith('/XTripsy') ? '/XTripsy/' : '{{ "/" | relative_url }}';
-      const emailAddr = 'epoch.aditya.flux@gmail.com';
-      const gmailComposeUrl = '[https://mail.google.com/mail/?view=cm&fs=1&to=epoch.aditya.flux%40gmail.com](https://mail.google.com/mail/?view=cm&fs=1&to=epoch.aditya.flux%40gmail.com)';
+      const proto = 'https:' + '//';
+      const emailAddr = 'epoch.aditya.flux' + '@' + 'gmail.com';
+      const gmailUrl = proto + '[mail.google.com/mail/?view=cm&fs=1&to=](https://mail.google.com/mail/?view=cm&fs=1&to=)' + encodeURIComponent(emailAddr);
 
       const input = document.getElementById('cli-input');
       const output = document.getElementById('cli-output');
@@ -413,16 +414,16 @@
 
       // External profiles & contact links
       const externalLinks = {
-        'github': '[https://github.com/XTripsy](https://github.com/XTripsy)',
-        'gh': '[https://github.com/XTripsy](https://github.com/XTripsy)',
-        'itch': '[https://aditya-muhammad-ifanrus.itch.io/](https://aditya-muhammad-ifanrus.itch.io/)',
-        'itch.io': '[https://aditya-muhammad-ifanrus.itch.io/](https://aditya-muhammad-ifanrus.itch.io/)',
-        'itchio': '[https://aditya-muhammad-ifanrus.itch.io/](https://aditya-muhammad-ifanrus.itch.io/)',
-        'linkedin': '[https://www.linkedin.com/in/aditya-muhammad-ifanrus-a55948332](https://www.linkedin.com/in/aditya-muhammad-ifanrus-a55948332)',
-        'li': '[https://www.linkedin.com/in/aditya-muhammad-ifanrus-a55948332](https://www.linkedin.com/in/aditya-muhammad-ifanrus-a55948332)',
-        'email': gmailComposeUrl,
-        'gmail': gmailComposeUrl,
-        'mail': gmailComposeUrl
+        'github': proto + '[github.com/XTripsy](https://github.com/XTripsy)',
+        'gh': proto + '[github.com/XTripsy](https://github.com/XTripsy)',
+        'itch': proto + 'aditya-muhammad-ifanrus.itch.io/',
+        'itch.io': proto + 'aditya-muhammad-ifanrus.itch.io/',
+        'itchio': proto + 'aditya-muhammad-ifanrus.itch.io/',
+        'linkedin': proto + '[www.linkedin.com/in/aditya-muhammad-ifanrus-a55948332](https://www.linkedin.com/in/aditya-muhammad-ifanrus-a55948332)',
+        'li': proto + '[www.linkedin.com/in/aditya-muhammad-ifanrus-a55948332](https://www.linkedin.com/in/aditya-muhammad-ifanrus-a55948332)',
+        'email': gmailUrl,
+        'gmail': gmailUrl,
+        'mail': gmailUrl
       };
 
       const allCommands = [
@@ -474,11 +475,15 @@
         output.scrollTop = output.scrollHeight;
       }
 
-      function openNewTab(url) {
-        const win = window.open(url, '_blank');
-        if (!win) {
-          window.location.href = url;
-        }
+      // Trigger real anchor click so external URLs never turn into relative paths
+      function openExternal(url) {
+        const a = document.createElement('a');
+        a.href = url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
       }
 
       function copyDiscord() {
@@ -488,8 +493,8 @@
 
       function openGmail() {
         if (navigator.clipboard) navigator.clipboard.writeText(emailAddr);
-        printLine(`<span class="t-user">[OK]</span> Opening Gmail Compose: <a href="${gmailComposeUrl}" target="_blank" rel="noopener">${emailAddr}</a> (copied to clipboard)`);
-        openNewTab(gmailComposeUrl);
+        printLine(`<span class="t-user">[OK]</span> Opening Gmail Compose: <a href="${gmailUrl}" target="_blank" rel="noopener noreferrer">${emailAddr}</a> (copied to clipboard)`);
+        openExternal(gmailUrl);
       }
 
       window.runCliCmd = function(raw) {
@@ -541,8 +546,8 @@
             copyDiscord();
           } else if (target in externalLinks) {
             const url = externalLinks[target];
-            printLine(`<span class="t-user">[EXTERNAL]</span> Opening <a href="${url}" target="_blank" rel="noopener">${url}</a>...`);
-            openNewTab(url);
+            printLine(`<span class="t-user">[EXTERNAL]</span> Opening <a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>...`);
+            openExternal(url);
           } else if (target in internalFiles) {
             const dest = baseUrl + internalFiles[target];
             printLine(`<span class="t-user">[OPENING]</span> Navigating to <span class="t-path">${dest}</span>...`);
