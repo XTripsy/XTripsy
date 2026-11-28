@@ -42,10 +42,11 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // 4. Floating Interactive CLI Shell
-  const scheme = 'https';
-  const origin = scheme + ':' + '/' + '/';
   const emailAddr = ['epoch.aditya.flux', 'gmail.com'].join('@');
-  const gmailUrl = origin + '[mail.google.com/mail/?view=cm&fs=1&to=](https://mail.google.com/mail/?view=cm&fs=1&to=)' + encodeURIComponent(emailAddr);
+  const githubUrl = ['https:', '', 'github.com', 'XTripsy'].join('/');
+  const itchUrl = ['https:', '', 'aditya-muhammad-ifanrus.itch.io', ''].join('/');
+  const linkedinUrl = ['https:', '', 'www' + '.linkedin.com', 'in', 'aditya-muhammad-ifanrus-a55948332'].join('/');
+  const gmailUrl = ['https:', '', 'mail.google.com', 'mail', '?view=cm&fs=1&to=' + emailAddr].join('/');
 
   const input = document.getElementById('cli-input');
   const output = document.getElementById('cli-output');
@@ -71,6 +72,7 @@ document.addEventListener('DOMContentLoaded', () => {
     'neostrife': 'games/neo-strife/neostrife.html',
     'indekos': 'games/indekos/indekos.html',
     'fish-and-fish': 'games/fish-and-fish/fish-and-fish.html',
+    'shooter': 'games/shooter/shooter.html',
     'dgreek-cook': 'games/dgreek-cook/dgreekcook.html',
     'carnifall': 'games/carnifall/carnifall.html',
     'duck': 'games/duck/duck.html',
@@ -78,13 +80,13 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const externalLinks = {
-    'github': origin + 'https://github.com/XTripsy',
-    'gh': origin + 'https://github.com/XTripsy',
-    'itch': origin + 'aditya-muhammad-ifanrus.itch.io/',
-    'itch.io': origin + 'aditya-muhammad-ifanrus.itch.io/',
-    'itchio': origin + 'aditya-muhammad-ifanrus.itch.io/',
-    'linkedin': origin + 'https://www.linkedin.com/in/aditya-muhammad-ifanrus-a55948332',
-    'li': origin + 'https://www.linkedin.com/in/aditya-muhammad-ifanrus-a55948332',
+    'github': githubUrl,
+    'gh': githubUrl,
+    'itch': itchUrl,
+    'itch.io': itchUrl,
+    'itchio': itchUrl,
+    'linkedin': linkedinUrl,
+    'li': linkedinUrl,
     'email': gmailUrl,
     'gmail': gmailUrl,
     'mail': gmailUrl
@@ -137,20 +139,17 @@ document.addEventListener('DOMContentLoaded', () => {
     div.innerHTML = html;
     output.appendChild(div);
     output.scrollTop = output.scrollHeight;
+    return div;
   }
 
-  function openExternal(rawUrl) {
-    const cleanUrl = rawUrl.replace(/^\[([^\]]+)\]\(([^)]+)\)$/, '$2').trim();
-    const win = window.open(cleanUrl, '_blank', 'noopener,noreferrer');
-    if (!win) {
-      const a = document.createElement('a');
-      a.href = cleanUrl;
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-    }
+  function openGmail() {
+    const div = printLine(`<span class="t-user">[OK]</span> Opening Gmail Compose: <a href="${gmailUrl}" target="_blank" rel="noopener noreferrer">${emailAddr}</a>`);
+    div.querySelector('a').click();
+  }
+
+  function openExternal(url) {
+    const div = printLine(`<span class="t-user">[EXTERNAL]</span> Opening <a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>`);
+    div.querySelector('a').click();
   }
 
   function openInternal(relPath) {
@@ -163,14 +162,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (navigator.clipboard) navigator.clipboard.writeText('itsadit');
     printLine(`<span class="t-user">[OK]</span> Discord username <span class="t-hl">itsadit</span> copied to clipboard!`);
   }
-
-  function openGmail() {
-    const div = document.createElement('div');
-    div.innerHTML = `<span class="t-user">[OK]</span> Opening Gmail Compose: <a href="https://mail.google.com/mail/?view=cm&fs=1&to=epoch.aditya.flux@gmail.com" target="_blank">epoch.aditya.flux@gmail.com</a>`;
-    output.appendChild(div);
-    output.scrollTop = output.scrollHeight;
-    div.querySelector('a').click();
-}
 
   function resolveTarget(rawTarget) {
     const target = rawTarget.replace(/^\/+|\/+$/g, '').replace(/\.md$|\.html$/, '').trim();
@@ -185,9 +176,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return true;
     }
     if (target in externalLinks) {
-      const url = externalLinks[target];
-      printLine(`<span class="t-user">[EXTERNAL]</span> Opening <a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>...`);
-      openExternal(url);
+      openExternal(externalLinks[target]);
       return true;
     }
     if (target in internalFiles) {
@@ -210,7 +199,6 @@ document.addEventListener('DOMContentLoaded', () => {
     histIdx = history.length;
     printLine(`<span class="t-key">$ ${cmd.replace(/</g, '&lt;')}</span>`);
 
-    // Normalize leading/trailing slashes so "/chat/email" and "chat/email" both work
     const norm = cmd.toLowerCase().replace(/^\/+|\/+$/g, '');
 
     if (norm === 'help') {
@@ -245,7 +233,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   terminal.addEventListener('click', (e) => {
-    if (e.target !== toggleBtn && !terminal.classList.contains('minimized')) {
+    if (e.target !== toggleBtn && e.target.tagName !== 'A' && !terminal.classList.contains('minimized')) {
       input.focus();
     }
   });
