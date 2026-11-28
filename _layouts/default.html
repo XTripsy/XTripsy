@@ -324,9 +324,9 @@
         <span class="cli-chip" onclick="runCliCmd('/open/home')">/open/home</span>
         <span class="cli-chip" onclick="runCliCmd('/open/cv')">/open/cv</span>
         <span class="cli-chip" onclick="runCliCmd('/open/github')">/open/github</span>
-        <span class="cli-chip" onclick="runCliCmd('/open/itch.io')">/open/itch.io</span>
+        <span class="cli-chip" onclick="runCliCmd('/open/itchio')">/open/itchio</span>
         <span class="cli-chip" onclick="runCliCmd('/open/linkedin')">/open/linkedin</span>
-        <span class="cli-chip" onclick="runCliCmd('/chat/email')">/chat/email</span>
+        <span class="cli-chip" onclick="runCliCmd('/open/email')">/open/email</span>
       </div>
     </div>
   </div>
@@ -382,7 +382,7 @@
     (function() {
       const baseUrl = window.location.pathname.startsWith('/XTripsy') ? '/XTripsy/' : '{{ "/" | relative_url }}';
       const emailAddr = 'epoch.aditya.flux@gmail.com';
-      const gmailComposeUrl = '[https://mail.google.com/mail/?view=cm&fs=1&to=](https://mail.google.com/mail/?view=cm&fs=1&to=)' + encodeURIComponent(emailAddr);
+      const gmailComposeUrl = '[https://mail.google.com/mail/?view=cm&fs=1&to=epoch.aditya.flux%40gmail.com](https://mail.google.com/mail/?view=cm&fs=1&to=epoch.aditya.flux%40gmail.com)';
 
       const input = document.getElementById('cli-input');
       const output = document.getElementById('cli-output');
@@ -396,8 +396,8 @@
         'cv': 'cv.html',
         'unreal': 'pitches/unreal-systems.html',
         'unity': 'pitches/unity-indie.html',
-        'fluxprime': 'tools/fluxPrime/fluxPrime.html',
-        'flux-prime': 'tools/fluxPrime/fluxPrime.html',
+        'fluxprime': 'tools/fluxPrime.html',
+        'flux-prime': 'tools/fluxPrime.html',
         'andalas': 'games/andalas/andalas.html',
         'triple-shift': 'games/triple-shift/tripleshift.html',
         'tripleshift': 'games/triple-shift/tripleshift.html',
@@ -411,15 +411,18 @@
         'criminal': 'games/criminal/criminal.html'
       };
 
-      // External profiles & contact links (opened in a new tab)
+      // External profiles & contact links
       const externalLinks = {
         'github': '[https://github.com/XTripsy](https://github.com/XTripsy)',
+        'gh': '[https://github.com/XTripsy](https://github.com/XTripsy)',
         'itch': '[https://aditya-muhammad-ifanrus.itch.io/](https://aditya-muhammad-ifanrus.itch.io/)',
         'itch.io': '[https://aditya-muhammad-ifanrus.itch.io/](https://aditya-muhammad-ifanrus.itch.io/)',
         'itchio': '[https://aditya-muhammad-ifanrus.itch.io/](https://aditya-muhammad-ifanrus.itch.io/)',
         'linkedin': '[https://www.linkedin.com/in/aditya-muhammad-ifanrus-a55948332](https://www.linkedin.com/in/aditya-muhammad-ifanrus-a55948332)',
+        'li': '[https://www.linkedin.com/in/aditya-muhammad-ifanrus-a55948332](https://www.linkedin.com/in/aditya-muhammad-ifanrus-a55948332)',
         'email': gmailComposeUrl,
-        'gmail': gmailComposeUrl
+        'gmail': gmailComposeUrl,
+        'mail': gmailComposeUrl
       };
 
       const allCommands = [
@@ -471,10 +474,22 @@
         output.scrollTop = output.scrollHeight;
       }
 
+      function openNewTab(url) {
+        const win = window.open(url, '_blank');
+        if (!win) {
+          window.location.href = url;
+        }
+      }
+
+      function copyDiscord() {
+        if (navigator.clipboard) navigator.clipboard.writeText('itsadit');
+        printLine(`<span class="t-user">[OK]</span> Discord username <span class="t-hl">itsadit</span> copied to clipboard!`);
+      }
+
       function openGmail() {
         if (navigator.clipboard) navigator.clipboard.writeText(emailAddr);
         printLine(`<span class="t-user">[OK]</span> Opening Gmail Compose: <a href="${gmailComposeUrl}" target="_blank" rel="noopener">${emailAddr}</a> (copied to clipboard)`);
-        window.open(gmailComposeUrl, '_blank', 'noopener');
+        openNewTab(gmailComposeUrl);
       }
 
       window.runCliCmd = function(raw) {
@@ -494,7 +509,7 @@
         if (lower === '/help' || lower === 'help') {
           printLine(
             `<span class="t-accent">Available Commands:</span>\n` +
-            `  <span class="t-key">/open/&lt;target&gt;</span> Open any page or social link (e.g. <b>/open/cv</b>, <b>/open/github</b>, <b>/open/itch.io</b>, <b>/open/linkedin</b>)\n` +
+            `  <span class="t-key">/open/&lt;target&gt;</span> Open any page or social link (e.g. <b>/open/cv</b>, <b>/open/github</b>, <b>/open/itchio</b>, <b>/open/linkedin</b>, <b>/open/email</b>)\n` +
             `  <span class="t-key">/ls</span>            List all internal pages &amp; external profiles\n` +
             `  <span class="t-key">/chat/discord</span>  Copy Discord username (<b>itsadit</b>) to clipboard\n` +
             `  <span class="t-key">/chat/email</span>    Open Gmail Compose addressed to <b>${emailAddr}</b>\n` +
@@ -505,23 +520,29 @@
             `<span class="t-accent">Pages &amp; Pitches :</span> home, cv, unreal, unity\n` +
             `<span class="t-accent">Tools &amp; Games   :</span> fluxprime, andalas, triple-shift, neo-strife, indekos,\n` +
             `                  fish-and-fish, dgreek-cook, carnifall, duck, criminal\n` +
-            `<span class="t-accent">Social &amp; Links  :</span> github, itch.io, linkedin, email`
+            `<span class="t-accent">Social &amp; Links  :</span> github, itchio (itch.io), linkedin, email, discord`
           );
         } else if (lower === '/clear' || lower === 'clear') {
           output.innerHTML = '';
-        } else if (lower === '/chat/discord') {
-          if (navigator.clipboard) navigator.clipboard.writeText('itsadit');
-          printLine(`<span class="t-user">[OK]</span> Discord username <span class="t-hl">itsadit</span> copied to clipboard!`);
-        } else if (lower === '/chat/email') {
+        } else if (lower === '/chat/discord' || lower === '/discord') {
+          copyDiscord();
+        } else if (lower === '/chat/email' || lower === '/email') {
           openGmail();
-        } else if (lower.startsWith('/open/') || lower.startsWith('/open ')) {
-          const target = lower.replace(/^\/open[\/\s]+/, '').replace(/\.md$|\.html$/, '').trim();
-          if (target === 'email' || target === 'gmail') {
+        } else if (/^\/?open[\/\s]+/.test(lower)) {
+          const target = lower
+            .replace(/^\/?open[\/\s]+/, '')
+            .replace(/\/+$/, '')
+            .replace(/\.md$\vert{}\.html$/, '')
+            .trim();
+
+          if (target === 'email' || target === 'gmail' || target === 'mail') {
             openGmail();
+          } else if (target === 'discord' || target === 'dc') {
+            copyDiscord();
           } else if (target in externalLinks) {
             const url = externalLinks[target];
             printLine(`<span class="t-user">[EXTERNAL]</span> Opening <a href="${url}" target="_blank" rel="noopener">${url}</a>...`);
-            window.open(url, '_blank', 'noopener');
+            openNewTab(url);
           } else if (target in internalFiles) {
             const dest = baseUrl + internalFiles[target];
             printLine(`<span class="t-user">[OPENING]</span> Navigating to <span class="t-path">${dest}</span>...`);
@@ -555,11 +576,4 @@
           if (histIdx > 0) input.value = history[--histIdx];
         } else if (e.key === 'ArrowDown') {
           e.preventDefault();
-          if (histIdx < history.length - 1) input.value = history[++histIdx];
-          else { histIdx = history.length; input.value = ''; }
-        }
-      });
-    })();
-  </script>
-</body>
-</html>
+          if (
