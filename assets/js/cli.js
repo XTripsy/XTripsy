@@ -60,15 +60,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const internalFiles = {
     'home': '', 'portfolio': '', 'cv': 'cv.html',
-    'unreal': 'pitches/unreal-systems.html', 'unreal-systems': 'pitches/unreal-systems.html',
-    'unity': 'pitches/unity-indie.html', 'unity-indie': 'pitches/unity-indie.html',
+    'unreal': 'pitches/unreal.html', 'unreal-systems': 'pitches/unreal.html',
+    'unity': 'pitches/unity.html', 'unity-indie': 'pitches/unity.html',
     'fluxprime': 'tools/fluxPrime/fluxPrime.html', 'flux-prime': 'tools/fluxPrime/fluxPrime.html',
     'andalas': 'games/andalas/andalas.html',
     'triple-shift': 'games/triple-shift/tripleshift.html', 'tripleshift': 'games/triple-shift/tripleshift.html',
     'neo-strife': 'games/neo-strife/neostrife.html', 'neostrife': 'games/neo-strife/neostrife.html',
     'indekos': 'games/indekos/indekos.html',
-    'fish-and-fish': 'games/fish-and-fish/fish-and-fish.html',
-    'shooter': 'games/shooter/shooter.html',
+    'fish-and-fish': 'games/fish-and-fish/fishandfish.html',
     'dgreek-cook': 'games/dgreek-cook/dgreekcook.html',
     'carnifall': 'games/carnifall/carnifall.html',
     'duck': 'games/duck/duck.html',
