@@ -71,6 +71,53 @@
     .t-accent { color: #ffa657; font-weight: bold; }
     .t-hl     { color: #d2a8ff; font-weight: bold; }
 
+    /* Interactive CLI Widget */
+    .cli-box {
+      background-color: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      padding: 16px;
+      margin: 20px 0;
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+    .cli-output {
+      max-height: 220px;
+      overflow-y: auto;
+      margin-bottom: 10px;
+      white-space: pre-wrap;
+      color: #e6edf3;
+    }
+    .cli-output:empty { display: none; }
+    .cli-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .cli-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #e6edf3;
+      font-family: inherit;
+      font-size: inherit;
+      caret-color: #58a6ff;
+    }
+    .cli-hints {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed #30363d;
+      font-size: 12px;
+      color: #6e7681;
+    }
+    .cli-chip {
+      color: #79c0ff;
+      cursor: pointer;
+    }
+    .cli-chip:hover { text-decoration: underline; }
+    
     /* Dual-Mode Print (Screen Terminal vs ATS Print Layout) */
     .print-only { display: none; }
 
