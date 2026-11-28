@@ -1,38 +1,30 @@
 document.addEventListener('DOMContentLoaded', () => {
   const baseUrl = /^\/xtripsy(\/|$)/i.test(window.location.pathname) ? '/XTripsy/' : '/';
 
-  // 1. Auto-render code blocks (```) and images (![alt](url)) inside <details>
+  // 1. Auto-render code blocks & images inside <details> ONLY when needed
   document.querySelectorAll('details').forEach(details => {
-    let html = details.innerHTML;
-    html = html.replace(/```[a-zA-Z0-9_-]*\r?\n([\s\S]*?)```/g, (_, code) => {
-      return `<pre><code>${code.trim()}</code></pre>`;
-    });
-    html = html.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, alt, src) => {
-      return `<img src="${src}" alt="${alt}">`;
-    });
-    details.innerHTML = html;
+    const raw = details.innerHTML;
+    if (!raw.includes('```') && !raw.includes('![')) return;
+    details.innerHTML = raw
+      .replace(/```[a-zA-Z0-9_-]*\r?\n([\s\S]*?)```/g, (_, code) => `<pre><code>${code.trim()}</code></pre>`)
+      .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, alt, src) => `<img src="${src}" alt="${alt}" loading="lazy" decoding="async">`);
   });
 
-  // 2. Fallback .md -> .html conversion & hover prefetching
-  document.querySelectorAll('a[href]').forEach(link => {
+  // 2. Single delegated hover prefetch (max 3 pages)
+  const prefetched = new Set();
+  document.addEventListener('mouseover', (e) => {
+    const link = e.target.closest('a[href]');
+    if (!link || prefetched.size >= 3) return;
     const href = link.getAttribute('href');
-    if (href && !href.startsWith('http') && href.endsWith('.md')) {
-      const cleanHref = href.endsWith('README.md') ? baseUrl : href.replace(/\.md$/, '.html');
-      link.setAttribute('href', cleanHref);
-    }
+    if (!href || href.startsWith('http') || href.startsWith('mailto:') || href.startsWith('#') || prefetched.has(href)) return;
+    prefetched.add(href);
+    const prefetch = document.createElement('link');
+    prefetch.rel = 'prefetch';
+    prefetch.href = href;
+    document.head.appendChild(prefetch);
+  }, { passive: true });
 
-    link.addEventListener('mouseenter', () => {
-      const targetHref = link.getAttribute('href');
-      if (targetHref && !targetHref.startsWith('http') && !targetHref.startsWith('mailto:') && !document.querySelector(`link[href="${targetHref}"]`)) {
-        const prefetch = document.createElement('link');
-        prefetch.rel = 'prefetch';
-        prefetch.href = targetHref;
-        document.head.appendChild(prefetch);
-      }
-    }, { once: true });
-  });
-
-  // 3. Lazy loading for images & metadata preload for videos
+  // 3. Lazy loading for images & metadata-only preload for videos
   document.querySelectorAll('img').forEach(img => {
     if (!img.hasAttribute('loading')) img.setAttribute('loading', 'lazy');
     img.setAttribute('decoding', 'async');
@@ -41,7 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!video.hasAttribute('preload')) video.setAttribute('preload', 'metadata');
   });
 
-  // 4. Floating Interactive CLI Shell (Persistent Session State)
+  // 4. Lightweight Persistent CLI Shell + Slash Suggestion Popup
   const emailAddr = ['epoch.aditya.flux', 'gmail.com'].join('@');
   const githubUrl = ['https:', '', 'github.com', 'XTripsy'].join('/');
   const itchUrl = ['https:', '', 'aditya-muhammad-ifanrus.itch.io', ''].join('/');
@@ -55,24 +47,25 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (!input || !terminal) return;
 
+  // Create suggestion popup box right above the input row
+  const suggestBox = document.createElement('div');
+  suggestBox.className = 'cli-suggest';
+  suggestBox.id = 'cli-suggest';
+  const inputRow = input.closest('.cli-input-row');
+  inputRow.parentNode.insertBefore(suggestBox, inputRow);
+
   const CLI_OUT_KEY = 'cli_output_html';
   const CLI_HIST_KEY = 'cli_cmd_history';
+  const MAX_ITEMS = 5;
 
   const internalFiles = {
-    'home': '',
-    'portfolio': '',
-    'cv': 'cv.html',
-    'unreal': 'pitches/unreal-systems.html',
-    'unreal-systems': 'pitches/unreal-systems.html',
-    'unity': 'pitches/unity-indie.html',
-    'unity-indie': 'pitches/unity-indie.html',
-    'fluxprime': 'tools/fluxPrime/fluxPrime.html',
-    'flux-prime': 'tools/fluxPrime/fluxPrime.html',
+    'home': '', 'portfolio': '', 'cv': 'cv.html',
+    'unreal': 'pitches/unreal-systems.html', 'unreal-systems': 'pitches/unreal-systems.html',
+    'unity': 'pitches/unity-indie.html', 'unity-indie': 'pitches/unity-indie.html',
+    'fluxprime': 'tools/fluxPrime/fluxPrime.html', 'flux-prime': 'tools/fluxPrime/fluxPrime.html',
     'andalas': 'games/andalas/andalas.html',
-    'triple-shift': 'games/triple-shift/tripleshift.html',
-    'tripleshift': 'games/triple-shift/tripleshift.html',
-    'neo-strife': 'games/neo-strife/neostrife.html',
-    'neostrife': 'games/neo-strife/neostrife.html',
+    'triple-shift': 'games/triple-shift/tripleshift.html', 'tripleshift': 'games/triple-shift/tripleshift.html',
+    'neo-strife': 'games/neo-strife/neostrife.html', 'neostrife': 'games/neo-strife/neostrife.html',
     'indekos': 'games/indekos/indekos.html',
     'fish-and-fish': 'games/fish-and-fish/fish-and-fish.html',
     'shooter': 'games/shooter/shooter.html',
@@ -83,31 +76,57 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const externalLinks = {
-    'github': githubUrl,
-    'gh': githubUrl,
-    'itch': itchUrl,
-    'itch.io': itchUrl,
-    'itchio': itchUrl,
-    'linkedin': linkedinUrl,
-    'li': linkedinUrl,
-    'email': gmailUrl,
-    'gmail': gmailUrl,
-    'mail': gmailUrl
+    'github': githubUrl, 'gh': githubUrl,
+    'itch': itchUrl, 'itch.io': itchUrl, 'itchio': itchUrl,
+    'linkedin': linkedinUrl, 'li': linkedinUrl,
+    'email': gmailUrl, 'gmail': gmailUrl, 'mail': gmailUrl
   };
 
+  const commandCatalog = [
+    { cmd: '/help', desc: 'Show command guide' },
+    { cmd: '/ls', desc: 'List all pages & links' },
+    { cmd: '/clear', desc: 'Clear terminal screen' },
+    { cmd: '/chat/discord', desc: 'Copy Discord (itsadit)' },
+    { cmd: '/chat/email', desc: 'Compose Gmail message' },
+    { cmd: '/open/home', desc: 'Main portfolio page' },
+    { cmd: '/open/cv', desc: 'Curriculum Vitae (ATS print-ready)' },
+    { cmd: '/open/unreal', desc: 'Unreal Engine systems pitch' },
+    { cmd: '/open/unity', desc: 'Unity indie systems pitch' },
+    { cmd: '/open/fluxprime', desc: 'UE5 DOD/SoA crowd plugin' },
+    { cmd: '/open/andalas', desc: 'UE5 C++ commercial intern project' },
+    { cmd: '/open/triple-shift', desc: 'Custom OpenGL C++ 2D ECS engine' },
+    { cmd: '/open/neo-strife', desc: 'Pure C++ FPS & card CC system' },
+    { cmd: '/open/indekos', desc: 'Unity commercial life-sim lead dev' },
+    { cmd: '/open/fish-and-fish', desc: 'OpenGL C++ custom loop & ECS' },
+    { cmd: '/open/shooter', desc: 'Multiplayer / shooter prototype' },
+    { cmd: '/open/dgreek-cook', desc: 'Co-op cooking FSM (UE & Unity)' },
+    { cmd: '/open/carnifall', desc: 'Tower defense FSM & pooling' },
+    { cmd: '/open/duck', desc: 'UE 3D platformer & Behavior Tree' },
+    { cmd: '/open/criminal', desc: 'Modular weapons, NavMesh & IK' },
+    { cmd: '/open/github', desc: 'GitHub profile (XTripsy)' },
+    { cmd: '/open/itchio', desc: 'Itch.io game releases' },
+    { cmd: '/open/linkedin', desc: 'LinkedIn profile' },
+    { cmd: '/open/email', desc: 'Open Gmail Compose' }
+  ];
+
   const allCommands = [
-    '/help', '/ls', '/clear', '/chat/discord', '/chat/email',
+    ...commandCatalog.map(c => c.cmd),
     ...Object.keys(internalFiles).map(f => '/open/' + f),
     ...Object.keys(externalLinks).map(f => '/open/' + f)
   ];
 
   let history = [];
   let histIdx = -1;
+  let filteredSuggest = [];
+  let activeSuggestIdx = -1;
 
   function saveCliState() {
     try {
+      while (output.children.length > MAX_ITEMS) {
+        output.removeChild(output.firstElementChild);
+      }
       sessionStorage.setItem(CLI_OUT_KEY, output.innerHTML);
-      sessionStorage.setItem(CLI_HIST_KEY, JSON.stringify(history.slice(-50)));
+      sessionStorage.setItem(CLI_HIST_KEY, JSON.stringify(history.slice(-MAX_ITEMS)));
     } catch (_) {}
   }
 
@@ -116,24 +135,81 @@ document.addEventListener('DOMContentLoaded', () => {
       const savedOut = sessionStorage.getItem(CLI_OUT_KEY);
       if (savedOut !== null) {
         output.innerHTML = savedOut;
+        while (output.children.length > MAX_ITEMS) {
+          output.removeChild(output.firstElementChild);
+        }
         output.scrollTop = output.scrollHeight;
       }
       const savedHist = JSON.parse(sessionStorage.getItem(CLI_HIST_KEY) || '[]');
       if (Array.isArray(savedHist)) {
-        history = savedHist;
+        history = savedHist.slice(-MAX_ITEMS);
         histIdx = history.length;
       }
     } catch (_) {}
   }
 
+  function hideSuggestions() {
+    suggestBox.classList.remove('open');
+    suggestBox.innerHTML = '';
+    filteredSuggest = [];
+    activeSuggestIdx = -1;
+  }
+
+  function renderSuggestions(query) {
+    const val = query.trim().toLowerCase();
+    if (!val.startsWith('/')) {
+      hideSuggestions();
+      return;
+    }
+
+    filteredSuggest = commandCatalog.filter(item =>
+      item.cmd.toLowerCase().includes(val) || item.desc.toLowerCase().includes(val.slice(1))
+    );
+
+    if (filteredSuggest.length === 0) {
+      hideSuggestions();
+      return;
+    }
+
+    activeSuggestIdx = -1;
+    suggestBox.innerHTML = filteredSuggest.map((item, idx) =>
+      `<div class="cli-suggest-item" data-idx="${idx}">` +
+        `<span class="cli-suggest-cmd">${item.cmd}</span>` +
+        `<span class="cli-suggest-desc">${item.desc}</span>` +
+      `</div>`
+    ).join('');
+    suggestBox.classList.add('open');
+  }
+
+  function highlightSuggestion(newIdx) {
+    const items = suggestBox.querySelectorAll('.cli-suggest-item');
+    if (!items.length) return;
+    items.forEach(el => el.classList.remove('active'));
+    activeSuggestIdx = (newIdx + items.length) % items.length;
+    items[activeSuggestIdx].classList.add('active');
+    items[activeSuggestIdx].scrollIntoView({ block: 'nearest' });
+  }
+
+  suggestBox.addEventListener('mousedown', (e) => {
+    const itemEl = e.target.closest('.cli-suggest-item');
+    if (!itemEl) return;
+    e.preventDefault();
+    const chosen = filteredSuggest[Number(itemEl.dataset.idx)];
+    if (chosen) {
+      input.value = '';
+      hideSuggestions();
+      runCliCmd(chosen.cmd);
+    }
+  });
+
   function setMinimized(min) {
     terminal.classList.toggle('minimized', min);
     toggleBtn.textContent = min ? '+' : '_';
     sessionStorage.setItem('cli_minimized', min ? '1' : '0');
-    if (!min) input.focus();
+    if (min) hideSuggestions();
+    else input.focus();
   }
 
-  // Pulihkan tampilan output, history, dan status minimize saat halaman dibuka / di-Back
   restoreCliState();
   setMinimized(sessionStorage.getItem('cli_minimized') === '1');
 
@@ -149,7 +225,6 @@ document.addEventListener('DOMContentLoaded', () => {
     setMinimized(!terminal.classList.contains('minimized'));
   });
 
-  // Global shortcut: press ` or ~ anywhere to toggle/focus terminal
   document.addEventListener('keydown', (e) => {
     if (e.key === '`' || e.key === '~') {
       const activeTag = document.activeElement ? document.activeElement.tagName : '';
@@ -170,8 +245,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const div = document.createElement('div');
     div.innerHTML = html;
     output.appendChild(div);
-    output.scrollTop = output.scrollHeight;
     saveCliState();
+    output.scrollTop = output.scrollHeight;
     return div;
   }
 
@@ -188,7 +263,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function openInternal(relPath) {
     const dest = baseUrl + relPath;
     printLine(`<span class="t-user">[OPENING]</span> Navigating to <span class="t-path">${dest}</span>...`);
-    setTimeout(() => { window.location.href = dest; }, 150);
+    setTimeout(() => { window.location.href = dest; }, 120);
   }
 
   function copyDiscord() {
@@ -199,57 +274,35 @@ document.addEventListener('DOMContentLoaded', () => {
   function resolveTarget(rawTarget) {
     const target = rawTarget.replace(/^\/+|\/+$/g, '').replace(/\.md$|\.html$/, '').trim();
     if (!target) return false;
-
-    if (target === 'email' || target === 'gmail' || target === 'mail') {
-      openGmail();
-      return true;
-    }
-    if (target === 'discord' || target === 'dc') {
-      copyDiscord();
-      return true;
-    }
-    if (target in externalLinks) {
-      openExternal(externalLinks[target]);
-      return true;
-    }
-    if (target in internalFiles) {
-      openInternal(internalFiles[target]);
-      return true;
-    }
-    printLine(`<span class="t-accent">[404]</span> Target "<b>${target}</b>" not found. Type <span class="t-key">/ls</span> to see available targets.`);
+    if (target === 'email' || target === 'gmail' || target === 'mail') { openGmail(); return true; }
+    if (target === 'discord' || target === 'dc') { copyDiscord(); return true; }
+    if (target in externalLinks) { openExternal(externalLinks[target]); return true; }
+    if (target in internalFiles) { openInternal(internalFiles[target]); return true; }
+    printLine(`<span class="t-accent">[404]</span> Target "<b>${target}</b>" not found. Type <span class="t-key">/ls</span>.`);
     return true;
   }
 
   window.runCliCmd = function(raw) {
     const cmd = raw.trim();
     if (!cmd) return;
-
-    if (terminal.classList.contains('minimized')) {
-      setMinimized(false);
-    }
+    hideSuggestions();
+    if (terminal.classList.contains('minimized')) setMinimized(false);
 
     history.push(cmd);
+    if (history.length > MAX_ITEMS) history = history.slice(-MAX_ITEMS);
     histIdx = history.length;
-    saveCliState();
     printLine(`<span class="t-key">$ ${cmd.replace(/</g, '&lt;')}</span>`);
 
     const norm = cmd.toLowerCase().replace(/^\/+|\/+$/g, '');
-
     if (norm === 'help') {
       printLine(
-        `<span class="t-accent">Available Commands:</span>\n` +
-        `  <span class="t-key">/open/&lt;target&gt;</span> Open any page or link (e.g. <b>/open/cv</b>, <b>/open/github</b>, <b>/open/itchio</b>, <b>/open/linkedin</b>, <b>/open/email</b>)\n` +
-        `  <span class="t-key">/ls</span>            List all internal pages &amp; external profiles\n` +
-        `  <span class="t-key">/chat/discord</span>  Copy Discord username (<b>itsadit</b>) to clipboard\n` +
-        `  <span class="t-key">/chat/email</span>    Open Gmail Compose addressed to <b>${emailAddr}</b>\n` +
-        `  <span class="t-key">/clear</span>         Clear terminal output`
+        `<span class="t-accent">Commands:</span> <span class="t-key">/open/&lt;target&gt;</span>, <span class="t-key">/ls</span>, <span class="t-key">/chat/discord</span>, <span class="t-key">/chat/email</span>, <span class="t-key">/clear</span>`
       );
     } else if (norm === 'ls') {
       printLine(
-        `<span class="t-accent">Pages &amp; Pitches :</span> home, cv, unreal, unity\n` +
-        `<span class="t-accent">Tools &amp; Games   :</span> fluxprime, andalas, triple-shift, neo-strife, indekos,\n` +
-        `                  fish-and-fish, dgreek-cook, carnifall, duck, criminal\n` +
-        `<span class="t-accent">Social &amp; Links  :</span> github, itchio (itch.io), linkedin, email, discord`
+        `<span class="t-accent">Pages :</span> home, cv, unreal, unity\n` +
+        `<span class="t-accent">Work  :</span> fluxprime, andalas, triple-shift, neo-strife, indekos, fish-and-fish, shooter, dgreek-cook, carnifall, duck, criminal\n` +
+        `<span class="t-accent">Links :</span> github, itchio, linkedin, email, discord`
       );
     } else if (norm === 'clear') {
       output.innerHTML = '';
@@ -263,7 +316,7 @@ document.addEventListener('DOMContentLoaded', () => {
     } else if (norm in externalLinks || norm in internalFiles) {
       resolveTarget(norm);
     } else {
-      printLine(`<span class="t-accent">[ERR]</span> Unknown command: "${cmd}". Type <span class="t-key">/help</span> for available commands.`);
+      printLine(`<span class="t-accent">[ERR]</span> Unknown command: "${cmd}". Type <span class="t-key">/help</span>.`);
     }
   };
 
@@ -273,24 +326,69 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  input.addEventListener('input', () => {
+    renderSuggestions(input.value);
+  });
+
   input.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
-      runCliCmd(input.value);
-      input.value = '';
-    } else if (e.key === 'Tab') {
+    const suggestOpen = suggestBox.classList.contains('open');
+
+    if (e.key === 'Escape' && suggestOpen) {
       e.preventDefault();
+      hideSuggestions();
+      return;
+    }
+
+    if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (suggestOpen) {
+        highlightSuggestion(activeSuggestIdx <= 0 ? filteredSuggest.length - 1 : activeSuggestIdx - 1);
+      } else if (histIdx > 0) {
+        input.value = history[--histIdx];
+      }
+      return;
+    }
+
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (suggestOpen) {
+        highlightSuggestion(activeSuggestIdx + 1);
+      } else if (histIdx < history.length - 1) {
+        input.value = history[++histIdx];
+      } else {
+        histIdx = history.length;
+        input.value = '';
+      }
+      return;
+    }
+
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      if (suggestOpen && filteredSuggest.length > 0) {
+        const pick = filteredSuggest[activeSuggestIdx >= 0 ? activeSuggestIdx : 0];
+        input.value = pick.cmd;
+        renderSuggestions(input.value);
+        return;
+      }
       const val = input.value.toLowerCase();
       if (!val) return;
       const prefixed = val.startsWith('/') ? val : '/' + val;
       const match = allCommands.find(c => c.startsWith(prefixed));
       if (match) input.value = val.startsWith('/') ? match : match.slice(1);
-    } else if (e.key === 'ArrowUp') {
-      e.preventDefault();
-      if (histIdx > 0) input.value = history[--histIdx];
-    } else if (e.key === 'ArrowDown') {
-      e.preventDefault();
-      if (histIdx < history.length - 1) input.value = history[++histIdx];
-      else { histIdx = history.length; input.value = ''; }
+      return;
+    }
+
+    if (e.key === 'Enter') {
+      if (suggestOpen && activeSuggestIdx >= 0 && filteredSuggest[activeSuggestIdx]) {
+        const chosen = filteredSuggest[activeSuggestIdx].cmd;
+        input.value = '';
+        hideSuggestions();
+        runCliCmd(chosen);
+      } else {
+        runCliCmd(input.value);
+        input.value = '';
+        hideSuggestions();
+      }
     }
   });
 });
