@@ -532,7 +532,7 @@
           const target = lower
             .replace(/^\/?open[\/\s]+/, '')
             .replace(/\/+$/, '')
-            .replace(/\.md$\vert{}\.html$/, '')
+            .replace(/\.md$|\.html$/, '')
             .trim();
 
           if (target === 'email' || target === 'gmail' || target === 'mail') {
@@ -576,4 +576,11 @@
           if (histIdx > 0) input.value = history[--histIdx];
         } else if (e.key === 'ArrowDown') {
           e.preventDefault();
-          if (
+          if (histIdx < history.length - 1) input.value = history[++histIdx];
+          else { histIdx = history.length; input.value = ''; }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
