@@ -78,13 +78,13 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const externalLinks = {
-    'github': origin + '[github.com/XTripsy](https://github.com/XTripsy)',
-    'gh': origin + '[github.com/XTripsy](https://github.com/XTripsy)',
+    'github': origin + 'https://github.com/XTripsy',
+    'gh': origin + 'https://github.com/XTripsy',
     'itch': origin + 'aditya-muhammad-ifanrus.itch.io/',
     'itch.io': origin + 'aditya-muhammad-ifanrus.itch.io/',
     'itchio': origin + 'aditya-muhammad-ifanrus.itch.io/',
-    'linkedin': origin + '[www.linkedin.com/in/aditya-muhammad-ifanrus-a55948332](https://www.linkedin.com/in/aditya-muhammad-ifanrus-a55948332)',
-    'li': origin + '[www.linkedin.com/in/aditya-muhammad-ifanrus-a55948332](https://www.linkedin.com/in/aditya-muhammad-ifanrus-a55948332)',
+    'linkedin': origin + 'https://www.linkedin.com/in/aditya-muhammad-ifanrus-a55948332',
+    'li': origin + 'https://www.linkedin.com/in/aditya-muhammad-ifanrus-a55948332',
     'email': gmailUrl,
     'gmail': gmailUrl,
     'mail': gmailUrl
@@ -165,9 +165,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function openGmail() {
-    printLine(`<span class="t-user">[OK]</span> Opening Gmail Compose: <a href="${gmailUrl}" target="_blank" rel="noopener noreferrer">${emailAddr}</a>...`);
-    openExternal(gmailUrl);
-  }
+    const div = document.createElement('div');
+    div.innerHTML = `<span class="t-user">[OK]</span> Opening Gmail Compose: <a href="https://mail.google.com/mail/?view=cm&fs=1&to=epoch.aditya.flux@gmail.com" target="_blank">epoch.aditya.flux@gmail.com</a>`;
+    output.appendChild(div);
+    output.scrollTop = output.scrollHeight;
+    div.querySelector('a').click();
+}
 
   function resolveTarget(rawTarget) {
     const target = rawTarget.replace(/^\/+|\/+$/g, '').replace(/\.md$|\.html$/, '').trim();
