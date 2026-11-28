@@ -308,7 +308,7 @@
 
   <div class="cli-dock" id="cli-terminal">
     <div class="cli-header">
-      <span class="cli-title"><span class="cli-dot"></span> xtripsy-shell — interactive command prompt</span>
+      <span class="cli-title"><span class="cli-dot"></span> xtripsy-shell — press [ ` ] or [ ~ ] anywhere to type</span>
       <button type="button" class="cli-toggle" id="cli-toggle-btn" title="Minimize / Expand">_</button>
     </div>
     <div class="cli-body">
@@ -379,7 +379,7 @@
 
     // 5. Floating Interactive CLI Shell
     (function() {
-      const baseUrl = '{{ "/" | relative_url }}';
+      const baseUrl = window.location.pathname.startsWith('/XTripsy') ? '/XTripsy/' : '{{ "/" | relative_url }}';
       const input = document.getElementById('cli-input');
       const output = document.getElementById('cli-output');
       const terminal = document.getElementById('cli-terminal');
@@ -392,6 +392,7 @@
         'unreal': 'pitches/unreal-systems.html',
         'unity': 'pitches/unity-indie.html',
         'fluxprime': 'tools/fluxPrime.html',
+        'flux-prime': 'tools/fluxPrime.html',
         'andalas': 'games/andalas/andalas.html',
         'triple-shift': 'games/triple-shift/tripleshift.html',
         'tripleshift': 'games/triple-shift/tripleshift.html',
@@ -413,17 +414,37 @@
       let history = [];
       let histIdx = -1;
 
+      function setMinimized(min) {
+        terminal.classList.toggle('minimized', min);
+        toggleBtn.textContent = min ? '+' : '_';
+        sessionStorage.setItem('cli_minimized', min ? '1' : '0');
+        if (!min) input.focus();
+      }
+
       if (sessionStorage.getItem('cli_minimized') === '1') {
-        terminal.classList.add('minimized');
-        toggleBtn.textContent = '+';
+        setMinimized(true);
       }
 
       toggleBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        const isMin = terminal.classList.toggle('minimized');
-        toggleBtn.textContent = isMin ? '+' : '_';
-        sessionStorage.setItem('cli_minimized', isMin ? '1' : '0');
-        if (!isMin) input.focus();
+        setMinimized(!terminal.classList.contains('minimized'));
+      });
+
+      // Global shortcut: press ` or ~ anywhere to focus terminal
+      document.addEventListener('keydown', (e) => {
+        if (e.key === '`' || e.key === '~') {
+          const activeTag = document.activeElement ? document.activeElement.tagName : '';
+          if (activeTag === 'INPUT' || activeTag === 'TEXTAREA') {
+            if (document.activeElement === input && input.value === '') {
+              e.preventDefault();
+              setMinimized(true);
+              input.blur();
+            }
+            return;
+          }
+          e.preventDefault();
+          setMinimized(false);
+        }
       });
 
       function printLine(html) {
@@ -438,9 +459,7 @@
         if (!cmd) return;
 
         if (terminal.classList.contains('minimized')) {
-          terminal.classList.remove('minimized');
-          toggleBtn.textContent = '_';
-          sessionStorage.setItem('cli_minimized', '0');
+          setMinimized(false);
         }
 
         history.push(cmd);
@@ -471,15 +490,16 @@
           printLine(`<span class="t-user">[OK]</span> Discord username <span class="t-hl">itsadit</span> copied to clipboard!`);
         } else if (lower === '/chat/email') {
           const email = 'epoch.aditya.flux@gmail.com';
+          const gmailUrl = '[https://mail.google.com/mail/?view=cm&fs=1&to=](https://mail.google.com/mail/?view=cm&fs=1&to=)' + encodeURIComponent(email);
           if (navigator.clipboard) navigator.clipboard.writeText(email);
-          printLine(`<span class="t-user">[OK]</span> Opening Gmail Compose to <span class="t-hl">${email}</span> (also copied to clipboard)...`);
-          window.open(`[https://mail.google.com/mail/?view=cm&fs=1&to=$](https://mail.google.com/mail/?view=cm&fs=1&to=$){email}`, '_blank');
+          printLine(`<span class="t-user">[OK]</span> Opening Gmail Compose: <a href="${gmailUrl}" target="_blank" rel="noopener">${email}</a> (copied to clipboard)`);
+          window.open(gmailUrl, '_blank', 'noopener');
         } else if (lower.startsWith('/open/') || lower.startsWith('/open ')) {
           const target = lower.replace(/^\/open[\/\s]+/, '').replace(/\.md$|\.html$/, '').trim();
           if (target in files) {
             const dest = baseUrl + files[target];
             printLine(`<span class="t-user">[OPENING]</span> Navigating to <span class="t-path">${dest}</span>...`);
-            setTimeout(() => { window.location.href = dest; }, 250);
+            setTimeout(() => { window.location.href = dest; }, 200);
           } else {
             printLine(`<span class="t-accent">[404]</span> Target "<b>${target}</b>" not found. Type <span class="t-key">/ls</span> to see available pages.`);
           }
