@@ -16,10 +16,63 @@
       line-height: 1.6;
       max-width: 960px;
       margin: 40px auto;
-      padding: 0 24px 170px;
+      padding: 0 24px 185px;
     }
 
-    /* Floating Bottom CLI Dock */
+    h1, h2, h3 {
+      color: #e6edf3;
+      border-bottom: 1px solid #21262d;
+      padding-bottom: 0.3em;
+      margin-top: 24px;
+    }
+    a { color: #58a6ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    pre {
+      background-color: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #e6edf3;
+    }
+    code {
+      font-family: "Consolas", "Courier New", monospace;
+      background-color: rgba(110, 118, 129, 0.25);
+      padding: 0.2em 0.4em;
+      border-radius: 6px;
+      font-size: 85%;
+    }
+    pre code {
+      background-color: transparent;
+      padding: 0;
+      font-size: inherit;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    details {
+      background-color: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 16px 0;
+    }
+    summary { cursor: pointer; color: #e6edf3; }
+    img, video { max-width: 100%; height: auto; border-radius: 6px; }
+    details img { margin-top: 12px; display: block; }
+    hr { border: 0; border-top: 1px solid #30363d; margin: 24px 0; }
+
+    /* Semantic Terminal Hierarchy */
+    .t-user   { color: #7ee787; font-weight: bold; }
+    .t-path   { color: #79c0ff; font-weight: bold; }
+    .t-dim    { color: #6e7681; }
+    .t-key    { color: #79c0ff; font-weight: bold; }
+    .t-accent { color: #ffa657; font-weight: bold; }
+    .t-hl     { color: #d2a8ff; font-weight: bold; }
+
+    /* High-Contrast Floating Bottom CLI Dock */
     .cli-dock {
       position: fixed;
       bottom: 16px;
@@ -141,106 +194,6 @@
       color: #ffffff;
     }
     
-    h1, h2, h3 {
-      color: #e6edf3;
-      border-bottom: 1px solid #21262d;
-      padding-bottom: 0.3em;
-      margin-top: 24px;
-    }
-    a { color: #58a6ff; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    pre {
-      background-color: #161b22;
-      border: 1px solid #30363d;
-      border-radius: 6px;
-      padding: 14px 16px;
-      overflow-x: auto;
-      font-family: "Consolas", "Courier New", monospace;
-      font-size: 12.5px;
-      line-height: 1.5;
-      color: #e6edf3;
-    }
-    code {
-      font-family: "Consolas", "Courier New", monospace;
-      background-color: rgba(110, 118, 129, 0.25);
-      padding: 0.2em 0.4em;
-      border-radius: 6px;
-      font-size: 85%;
-    }
-    pre code {
-      background-color: transparent;
-      padding: 0;
-      font-size: inherit;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-    details {
-      background-color: #161b22;
-      border: 1px solid #30363d;
-      border-radius: 6px;
-      padding: 12px 16px;
-      margin: 16px 0;
-    }
-    summary { cursor: pointer; color: #e6edf3; }
-    img, video { max-width: 100%; height: auto; border-radius: 6px; }
-    details img { margin-top: 12px; display: block; }
-    hr { border: 0; border-top: 1px solid #30363d; margin: 24px 0; }
-
-    /* Semantic Terminal Hierarchy */
-    .t-user   { color: #7ee787; font-weight: bold; }
-    .t-path   { color: #79c0ff; font-weight: bold; }
-    .t-dim    { color: #6e7681; }
-    .t-key    { color: #79c0ff; font-weight: bold; }
-    .t-accent { color: #ffa657; font-weight: bold; }
-    .t-hl     { color: #d2a8ff; font-weight: bold; }
-
-    /* Interactive CLI Widget */
-    .cli-box {
-      background-color: #161b22;
-      border: 1px solid #30363d;
-      border-radius: 6px;
-      padding: 16px;
-      margin: 20px 0;
-      font-family: "Consolas", "Courier New", monospace;
-      font-size: 13.5px;
-      line-height: 1.5;
-    }
-    .cli-output {
-      max-height: 220px;
-      overflow-y: auto;
-      margin-bottom: 10px;
-      white-space: pre-wrap;
-      color: #e6edf3;
-    }
-    .cli-output:empty { display: none; }
-    .cli-input-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .cli-input {
-      flex: 1;
-      background: transparent;
-      border: none;
-      outline: none;
-      color: #e6edf3;
-      font-family: inherit;
-      font-size: inherit;
-      caret-color: #58a6ff;
-    }
-    .cli-hints {
-      margin-top: 10px;
-      padding-top: 8px;
-      border-top: 1px dashed #30363d;
-      font-size: 12px;
-      color: #6e7681;
-    }
-    .cli-chip {
-      color: #79c0ff;
-      cursor: pointer;
-    }
-    .cli-chip:hover { text-decoration: underline; }
-    
     /* Dual-Mode Print (Screen Terminal vs ATS Print Layout) */
     .print-only { display: none; }
 
@@ -275,6 +228,7 @@
 
       .screen-only { display: none !important; }
       .print-only  { display: block !important; }
+      .cli-dock    { display: none !important; }
 
       .ats-header {
         border-bottom: 1.5px solid #111827;
@@ -352,8 +306,32 @@
 <body>
   {{ content | replace: '.md"', '.html"' | replace: 'README.html"', './"' }}
 
+  <div class="cli-dock" id="cli-terminal">
+    <div class="cli-header">
+      <span class="cli-title"><span class="cli-dot"></span> xtripsy-shell — interactive command prompt</span>
+      <button type="button" class="cli-toggle" id="cli-toggle-btn" title="Minimize / Expand">_</button>
+    </div>
+    <div class="cli-body">
+      <div class="cli-output" id="cli-output"></div>
+      <div class="cli-input-row">
+        <span><span class="t-user">visitor@xtripsy</span><span class="t-dim">:</span><span class="t-path">~</span>$</span>
+        <input type="text" id="cli-input" class="cli-input" placeholder="Type /help, /open/cv, or /chat/email and press Enter..." autocomplete="off" spellcheck="false">
+      </div>
+      <div class="cli-hints">
+        <span>Quick:</span>
+        <span class="cli-chip" onclick="runCliCmd('/help')">/help</span>
+        <span class="cli-chip" onclick="runCliCmd('/ls')">/ls</span>
+        <span class="cli-chip" onclick="runCliCmd('/open/home')">/open/home</span>
+        <span class="cli-chip" onclick="runCliCmd('/open/cv')">/open/cv</span>
+        <span class="cli-chip" onclick="runCliCmd('/open/fluxprime')">/open/fluxprime</span>
+        <span class="cli-chip" onclick="runCliCmd('/chat/discord')">/chat/discord</span>
+        <span class="cli-chip" onclick="runCliCmd('/chat/email')">/chat/email</span>
+      </div>
+    </div>
+  </div>
+
   <script>
-    // 1. Render otomatis blok kode (```) dan gambar (![alt](url)) di dalam semua <details>
+    // 1. Auto-render code blocks (```) and images (![alt](url)) inside <details>
     document.querySelectorAll('details').forEach(details => {
       let html = details.innerHTML;
       html = html.replace(/```[a-zA-Z0-9_-]*\r?\n([\s\S]*?)```/g, (_, code) => {
@@ -365,7 +343,7 @@
       details.innerHTML = html;
     });
 
-    // 2. Fallback konversi link .md -> .html & prefetch halaman saat kursor mendekat
+    // 2. Fallback .md -> .html conversion & hover prefetching
     document.querySelectorAll('a[href]').forEach(link => {
       const href = link.getAttribute('href');
       if (href && !href.startsWith('http') && href.endsWith('.md')) {
@@ -384,7 +362,7 @@
       }, { once: true });
     });
 
-    // 3. Lazy loading gambar & screenshot (baru dimuat saat terlihat / <details> dibuka)
+    // 3. Lazy loading for images
     document.querySelectorAll('img').forEach(img => {
       if (!img.hasAttribute('loading')) {
         img.setAttribute('loading', 'lazy');
@@ -392,173 +370,150 @@
       img.setAttribute('decoding', 'async');
     });
 
-    // 4. Progressive streaming untuk video (hanya ambil metadata & frame awal dulu)
+    // 4. Progressive metadata preloading for videos
     document.querySelectorAll('video').forEach(video => {
       if (!video.hasAttribute('preload')) {
         video.setAttribute('preload', 'metadata');
       }
     });
+
+    // 5. Floating Interactive CLI Shell
+    (function() {
+      const baseUrl = '{{ "/" | relative_url }}';
+      const input = document.getElementById('cli-input');
+      const output = document.getElementById('cli-output');
+      const terminal = document.getElementById('cli-terminal');
+      const toggleBtn = document.getElementById('cli-toggle-btn');
+
+      const files = {
+        'home': '',
+        'portfolio': '',
+        'cv': 'cv.html',
+        'unreal': 'pitches/unreal-systems.html',
+        'unity': 'pitches/unity-indie.html',
+        'fluxprime': 'tools/fluxPrime.html',
+        'andalas': 'games/andalas/andalas.html',
+        'triple-shift': 'games/triple-shift/tripleshift.html',
+        'tripleshift': 'games/triple-shift/tripleshift.html',
+        'neo-strife': 'games/neo-strife/neostrife.html',
+        'neostrife': 'games/neo-strife/neostrife.html',
+        'indekos': 'games/indekos/indekos.html',
+        'fish-and-fish': 'games/fish-and-fish/fish-and-fish.html',
+        'dgreek-cook': 'games/dgreek-cook/dgreekcook.html',
+        'carnifall': 'games/carnifall/carnifall.html',
+        'duck': 'games/duck/duck.html',
+        'criminal': 'games/criminal/criminal.html'
+      };
+
+      const allCommands = [
+        '/help', '/ls', '/clear', '/chat/discord', '/chat/email',
+        ...Object.keys(files).map(f => '/open/' + f)
+      ];
+
+      let history = [];
+      let histIdx = -1;
+
+      if (sessionStorage.getItem('cli_minimized') === '1') {
+        terminal.classList.add('minimized');
+        toggleBtn.textContent = '+';
+      }
+
+      toggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isMin = terminal.classList.toggle('minimized');
+        toggleBtn.textContent = isMin ? '+' : '_';
+        sessionStorage.setItem('cli_minimized', isMin ? '1' : '0');
+        if (!isMin) input.focus();
+      });
+
+      function printLine(html) {
+        const div = document.createElement('div');
+        div.innerHTML = html;
+        output.appendChild(div);
+        output.scrollTop = output.scrollHeight;
+      }
+
+      window.runCliCmd = function(raw) {
+        const cmd = raw.trim();
+        if (!cmd) return;
+
+        if (terminal.classList.contains('minimized')) {
+          terminal.classList.remove('minimized');
+          toggleBtn.textContent = '_';
+          sessionStorage.setItem('cli_minimized', '0');
+        }
+
+        history.push(cmd);
+        histIdx = history.length;
+        printLine(`<span class="t-key">$ ${cmd.replace(/</g, '&lt;')}</span>`);
+
+        const lower = cmd.toLowerCase();
+
+        if (lower === '/help' || lower === 'help') {
+          printLine(
+            `<span class="t-accent">Available Commands:</span>\n` +
+            `  <span class="t-key">/open/&lt;file&gt;</span>   Navigate to a page (e.g. <b>/open/cv</b>, <b>/open/fluxprime</b>, <b>/open/home</b>)\n` +
+            `  <span class="t-key">/ls</span>            List all available portfolio, CV, &amp; pitch pages\n` +
+            `  <span class="t-key">/chat/discord</span>  Copy Discord username (<b>itsadit</b>) to clipboard\n` +
+            `  <span class="t-key">/chat/email</span>    Open Gmail Compose addressed to <b>epoch.aditya.flux@gmail.com</b>\n` +
+            `  <span class="t-key">/clear</span>         Clear terminal output`
+          );
+        } else if (lower === '/ls' || lower === 'ls') {
+          printLine(
+            `<span class="t-accent">Pages &amp; Pitches:</span> home, cv, unreal, unity\n` +
+            `<span class="t-accent">Tools &amp; Games  :</span> fluxprime, andalas, triple-shift, neo-strife, indekos,\n` +
+            `                 fish-and-fish, dgreek-cook, carnifall, duck, criminal`
+          );
+        } else if (lower === '/clear' || lower === 'clear') {
+          output.innerHTML = '';
+        } else if (lower === '/chat/discord') {
+          if (navigator.clipboard) navigator.clipboard.writeText('itsadit');
+          printLine(`<span class="t-user">[OK]</span> Discord username <span class="t-hl">itsadit</span> copied to clipboard!`);
+        } else if (lower === '/chat/email') {
+          const email = 'epoch.aditya.flux@gmail.com';
+          if (navigator.clipboard) navigator.clipboard.writeText(email);
+          printLine(`<span class="t-user">[OK]</span> Opening Gmail Compose to <span class="t-hl">${email}</span> (also copied to clipboard)...`);
+          window.open(`[https://mail.google.com/mail/?view=cm&fs=1&to=$](https://mail.google.com/mail/?view=cm&fs=1&to=$){email}`, '_blank');
+        } else if (lower.startsWith('/open/') || lower.startsWith('/open ')) {
+          const target = lower.replace(/^\/open[\/\s]+/, '').replace(/\.md$|\.html$/, '').trim();
+          if (target in files) {
+            const dest = baseUrl + files[target];
+            printLine(`<span class="t-user">[OPENING]</span> Navigating to <span class="t-path">${dest}</span>...`);
+            setTimeout(() => { window.location.href = dest; }, 250);
+          } else {
+            printLine(`<span class="t-accent">[404]</span> Target "<b>${target}</b>" not found. Type <span class="t-key">/ls</span> to see available pages.`);
+          }
+        } else {
+          printLine(`<span class="t-accent">[ERR]</span> Unknown command: "${cmd}". Type <span class="t-key">/help</span> for available commands.`);
+        }
+      };
+
+      terminal.addEventListener('click', (e) => {
+        if (e.target !== toggleBtn && !terminal.classList.contains('minimized')) {
+          input.focus();
+        }
+      });
+
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          runCliCmd(input.value);
+          input.value = '';
+        } else if (e.key === 'Tab') {
+          e.preventDefault();
+          const val = input.value.toLowerCase();
+          if (!val) return;
+          const match = allCommands.find(c => c.startsWith(val));
+          if (match) input.value = match;
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (histIdx > 0) input.value = history[--histIdx];
+        } else if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          if (histIdx < history.length - 1) input.value = history[++histIdx];
+          else { histIdx = history.length; input.value = ''; }
+        }
+      });
+    })();
   </script>
 </body>
-
-<div class="cli-dock" id="cli-terminal">
-  <div class="cli-header">
-    <span><span class="t-user">●</span> xtripsy-shell — interactive navigation</span>
-    <button type="button" class="cli-toggle" id="cli-toggle-btn" title="Minimize / Expand">_</button>
-  </div>
-  <div class="cli-body">
-    <div class="cli-output" id="cli-output"></div>
-    <div class="cli-input-row">
-      <span><span class="t-user">visitor@xtripsy</span><span class="t-dim">:</span><span class="t-path">~</span>$</span>
-      <input type="text" id="cli-input" class="cli-input" placeholder="Ketik /help atau /open/cv lalu tekan Enter..." autocomplete="off" spellcheck="false">
-    </div>
-    <div class="cli-hints">
-      Quick: 
-      <span class="cli-chip" onclick="runCliCmd('/help')">/help</span> · 
-      <span class="cli-chip" onclick="runCliCmd('/ls')">/ls</span> · 
-      <span class="cli-chip" onclick="runCliCmd('/open/cv')">/open/cv</span> · 
-      <span class="cli-chip" onclick="runCliCmd('/open/fluxprime')">/open/fluxprime</span> · 
-      <span class="cli-chip" onclick="runCliCmd('/chat/discord')">/chat/discord</span> · 
-      <span class="cli-chip" onclick="runCliCmd('/chat/email')">/chat/email</span>
-    </div>
-  </div>
-</div>
-
-<script>
-(function() {
-  const baseUrl = '{{ "/" | relative_url }}';
-  const input = document.getElementById('cli-input');
-  const output = document.getElementById('cli-output');
-  const terminal = document.getElementById('cli-terminal');
-  const toggleBtn = document.getElementById('cli-toggle-btn');
-
-  const files = {
-    'home': '',
-    'cv': 'cv.html',
-    'fluxprime': 'tools/fluxPrime.html',
-    'andalas': 'games/andalas/andalas.html',
-    'triple-shift': 'games/triple-shift/tripleshift.html',
-    'tripleshift': 'games/triple-shift/tripleshift.html',
-    'neo-strife': 'games/neo-strife/neostrife.html',
-    'neostrife': 'games/neo-strife/neostrife.html',
-    'indekos': 'games/indekos/indekos.html',
-    'fish-and-fish': 'games/fish-and-fish/fish-and-fish.html',
-    'dgreek-cook': 'games/dgreek-cook/dgreekcook.html',
-    'carnifall': 'games/carnifall/carnifall.html',
-    'duck': 'games/duck/duck.html',
-    'criminal': 'games/criminal/criminal.html'
-  };
-
-  const allCommands = [
-    '/help', '/ls', '/clear', '/chat/discord', '/chat/email',
-    ...Object.keys(files).map(f => '/open/' + f)
-  ];
-
-  let history = [];
-  let histIdx = -1;
-
-  // Simpan status minimize agar tetap konsisten saat pindah halaman
-  if (sessionStorage.getItem('cli_minimized') === '1') {
-    terminal.classList.add('minimized');
-    toggleBtn.textContent = '+';
-  }
-
-  toggleBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    const isMin = terminal.classList.toggle('minimized');
-    toggleBtn.textContent = isMin ? '+' : '_';
-    sessionStorage.setItem('cli_minimized', isMin ? '1' : '0');
-    if (!isMin) input.focus();
-  });
-
-  function printLine(html) {
-    const div = document.createElement('div');
-    div.innerHTML = html;
-    output.appendChild(div);
-    output.scrollTop = output.scrollHeight;
-  }
-
-  window.runCliCmd = function(raw) {
-    const cmd = raw.trim();
-    if (!cmd) return;
-
-    if (terminal.classList.contains('minimized')) {
-      terminal.classList.remove('minimized');
-      toggleBtn.textContent = '_';
-      sessionStorage.setItem('cli_minimized', '0');
-    }
-
-    history.push(cmd);
-    histIdx = history.length;
-    printLine(`<span class="t-dim">$ ${cmd.replace(/</g, '&lt;')}</span>`);
-
-    const lower = cmd.toLowerCase();
-
-    if (lower === '/help' || lower === 'help') {
-      printLine(
-        `<span class="t-key">Commands:</span>\n` +
-        `  <span class="t-accent">/open/&lt;file&gt;</span>   Buka halaman (contoh: <b>/open/cv</b>, <b>/open/fluxprime</b>, <b>/open/home</b>)\n` +
-        `  <span class="t-accent">/ls</span>            Daftar semua file yang tersedia\n` +
-        `  <span class="t-accent">/chat/discord</span>  Salin username Discord (<b>itsadit</b>)\n` +
-        `  <span class="t-accent">/chat/email</span>    Buka Gmail Compose ke <b>epoch.aditya.flux@gmail.com</b>\n` +
-        `  <span class="t-accent">/clear</span>         Bersihkan layar terminal`
-      );
-    } else if (lower === '/ls' || lower === 'ls') {
-      printLine(
-        `<span class="t-key">Available Targets:</span>\n` +
-        `  home, cv, fluxprime, andalas, triple-shift, neo-strife, indekos,\n` +
-        `  fish-and-fish, dgreek-cook, carnifall, duck, criminal`
-      );
-    } else if (lower === '/clear' || lower === 'clear') {
-      output.innerHTML = '';
-    } else if (lower === '/chat/discord') {
-      if (navigator.clipboard) navigator.clipboard.writeText('itsadit');
-      printLine(`<span class="t-user">[OK]</span> Username Discord <span class="t-hl">itsadit</span> disalin ke clipboard!`);
-    } else if (lower === '/chat/email') {
-      const email = 'epoch.aditya.flux@gmail.com';
-      if (navigator.clipboard) navigator.clipboard.writeText(email);
-      printLine(`<span class="t-user">[OK]</span> Membuka Gmail Compose ke <span class="t-hl">${email}</span>...`);
-      window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${email}`, '_blank');
-    } else if (lower.startsWith('/open/') || lower.startsWith('/open ')) {
-      const target = lower.replace(/^\/open[\/\s]+/, '').replace(/\.md$|\.html$/, '').trim();
-      if (target in files) {
-        const dest = baseUrl + files[target];
-        printLine(`<span class="t-user">[OPENING]</span> Mengarahkan ke <span class="t-path">${dest}</span>...`);
-        setTimeout(() => { window.location.href = dest; }, 300);
-      } else {
-        printLine(`<span class="t-accent">[404]</span> File "<b>${target}</b>" tidak ditemukan. Ketik <span class="t-key">/ls</span>.`);
-      }
-    } else {
-      printLine(`<span class="t-accent">[ERR]</span> Perintah tidak dikenali: "${cmd}". Ketik <span class="t-key">/help</span>.`);
-    }
-  };
-
-  terminal.addEventListener('click', (e) => {
-    if (e.target !== toggleBtn && !terminal.classList.contains('minimized')) {
-      input.focus();
-    }
-  });
-
-  input.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
-      runCliCmd(input.value);
-      input.value = '';
-    } else if (e.key === 'Tab') {
-      e.preventDefault();
-      const val = input.value.toLowerCase();
-      if (!val) return;
-      const match = allCommands.find(c => c.startsWith(val));
-      if (match) input.value = match;
-    } else if (e.key === 'ArrowUp') {
-      e.preventDefault();
-      if (histIdx > 0) input.value = history[--histIdx];
-    } else if (e.key === 'ArrowDown') {
-      e.preventDefault();
-      if (histIdx < history.length - 1) input.value = history[++histIdx];
-      else { histIdx = history.length; input.value = ''; }
-    }
-  });
-})();
-</script>
-  
 </html>
