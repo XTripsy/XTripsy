@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const baseUrl = window.location.pathname.startsWith('/XTripsy') ? '/XTripsy/' : '/';
+  const baseUrl = /^\/xtripsy(\/|$)/i.test(window.location.pathname) ? '/XTripsy/' : '/';
 
   // 1. Auto-render code blocks (```) and images (![alt](url)) inside <details>
   document.querySelectorAll('details').forEach(details => {
@@ -42,8 +42,10 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // 4. Floating Interactive CLI Shell
-  const emailAddr = 'epoch.aditya.flux@gmail.com';
-  const gmailUrl = '[https://mail.google.com/mail/?view=cm&fs=1&to=epoch.aditya.flux@gmail.com](https://mail.google.com/mail/?view=cm&fs=1&to=epoch.aditya.flux@gmail.com)';
+  const scheme = 'https';
+  const origin = scheme + ':' + '/' + '/';
+  const emailAddr = ['epoch.aditya.flux', 'gmail.com'].join('@');
+  const gmailUrl = origin + '[mail.google.com/mail/?view=cm&fs=1&to=](https://mail.google.com/mail/?view=cm&fs=1&to=)' + encodeURIComponent(emailAddr);
 
   const input = document.getElementById('cli-input');
   const output = document.getElementById('cli-output');
@@ -57,7 +59,9 @@ document.addEventListener('DOMContentLoaded', () => {
     'portfolio': '',
     'cv': 'cv.html',
     'unreal': 'pitches/unreal-systems.html',
+    'unreal-systems': 'pitches/unreal-systems.html',
     'unity': 'pitches/unity-indie.html',
+    'unity-indie': 'pitches/unity-indie.html',
     'fluxprime': 'tools/fluxPrime.html',
     'flux-prime': 'tools/fluxPrime.html',
     'andalas': 'games/andalas/andalas.html',
@@ -74,13 +78,13 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const externalLinks = {
-    'github': '[https://github.com/XTripsy](https://github.com/XTripsy)',
-    'gh': '[https://github.com/XTripsy](https://github.com/XTripsy)',
-    'itch': '[https://aditya-muhammad-ifanrus.itch.io/](https://aditya-muhammad-ifanrus.itch.io/)',
-    'itch.io': '[https://aditya-muhammad-ifanrus.itch.io/](https://aditya-muhammad-ifanrus.itch.io/)',
-    'itchio': '[https://aditya-muhammad-ifanrus.itch.io/](https://aditya-muhammad-ifanrus.itch.io/)',
-    'linkedin': '[https://www.linkedin.com/in/aditya-muhammad-ifanrus-a55948332](https://www.linkedin.com/in/aditya-muhammad-ifanrus-a55948332)',
-    'li': '[https://www.linkedin.com/in/aditya-muhammad-ifanrus-a55948332](https://www.linkedin.com/in/aditya-muhammad-ifanrus-a55948332)',
+    'github': origin + '[github.com/XTripsy](https://github.com/XTripsy)',
+    'gh': origin + '[github.com/XTripsy](https://github.com/XTripsy)',
+    'itch': origin + 'aditya-muhammad-ifanrus.itch.io/',
+    'itch.io': origin + 'aditya-muhammad-ifanrus.itch.io/',
+    'itchio': origin + 'aditya-muhammad-ifanrus.itch.io/',
+    'linkedin': origin + '[www.linkedin.com/in/aditya-muhammad-ifanrus-a55948332](https://www.linkedin.com/in/aditya-muhammad-ifanrus-a55948332)',
+    'li': origin + '[www.linkedin.com/in/aditya-muhammad-ifanrus-a55948332](https://www.linkedin.com/in/aditya-muhammad-ifanrus-a55948332)',
     'email': gmailUrl,
     'gmail': gmailUrl,
     'mail': gmailUrl
@@ -135,14 +139,24 @@ document.addEventListener('DOMContentLoaded', () => {
     output.scrollTop = output.scrollHeight;
   }
 
-  function openExternal(url) {
-    const a = document.createElement('a');
-    a.href = url;
-    a.target = '_blank';
-    a.rel = 'noopener noreferrer';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
+  function openExternal(rawUrl) {
+    const cleanUrl = rawUrl.replace(/^\[([^\]]+)\]\(([^)]+)\)$/, '$2').trim();
+    const win = window.open(cleanUrl, '_blank', 'noopener,noreferrer');
+    if (!win) {
+      const a = document.createElement('a');
+      a.href = cleanUrl;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+  }
+
+  function openInternal(relPath) {
+    const dest = baseUrl + relPath;
+    printLine(`<span class="t-user">[OPENING]</span> Navigating to <span class="t-path">${dest}</span>...`);
+    setTimeout(() => { window.location.href = dest; }, 150);
   }
 
   function copyDiscord() {
@@ -153,6 +167,32 @@ document.addEventListener('DOMContentLoaded', () => {
   function openGmail() {
     printLine(`<span class="t-user">[OK]</span> Opening Gmail Compose: <a href="${gmailUrl}" target="_blank" rel="noopener noreferrer">${emailAddr}</a>...`);
     openExternal(gmailUrl);
+  }
+
+  function resolveTarget(rawTarget) {
+    const target = rawTarget.replace(/^\/+|\/+$/g, '').replace(/\.md$|\.html$/, '').trim();
+    if (!target) return false;
+
+    if (target === 'email' || target === 'gmail' || target === 'mail') {
+      openGmail();
+      return true;
+    }
+    if (target === 'discord' || target === 'dc') {
+      copyDiscord();
+      return true;
+    }
+    if (target in externalLinks) {
+      const url = externalLinks[target];
+      printLine(`<span class="t-user">[EXTERNAL]</span> Opening <a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>...`);
+      openExternal(url);
+      return true;
+    }
+    if (target in internalFiles) {
+      openInternal(internalFiles[target]);
+      return true;
+    }
+    printLine(`<span class="t-accent">[404]</span> Target "<b>${target}</b>" not found. Type <span class="t-key">/ls</span> to see available targets.`);
+    return true;
   }
 
   window.runCliCmd = function(raw) {
@@ -167,52 +207,35 @@ document.addEventListener('DOMContentLoaded', () => {
     histIdx = history.length;
     printLine(`<span class="t-key">$ ${cmd.replace(/</g, '&lt;')}</span>`);
 
-    const lower = cmd.toLowerCase();
+    // Normalize leading/trailing slashes so "/chat/email" and "chat/email" both work
+    const norm = cmd.toLowerCase().replace(/^\/+|\/+$/g, '');
 
-    if (lower === '/help' || lower === 'help') {
+    if (norm === 'help') {
       printLine(
         `<span class="t-accent">Available Commands:</span>\n` +
-        `  <span class="t-key">/open/&lt;target&gt;</span> Open any page or social link (e.g. <b>/open/cv</b>, <b>/open/github</b>, <b>/open/itchio</b>, <b>/open/linkedin</b>, <b>/open/email</b>)\n` +
+        `  <span class="t-key">/open/&lt;target&gt;</span> Open any page or link (e.g. <b>/open/cv</b>, <b>/open/github</b>, <b>/open/itchio</b>, <b>/open/linkedin</b>, <b>/open/email</b>)\n` +
         `  <span class="t-key">/ls</span>            List all internal pages &amp; external profiles\n` +
         `  <span class="t-key">/chat/discord</span>  Copy Discord username (<b>itsadit</b>) to clipboard\n` +
         `  <span class="t-key">/chat/email</span>    Open Gmail Compose addressed to <b>${emailAddr}</b>\n` +
         `  <span class="t-key">/clear</span>         Clear terminal output`
       );
-    } else if (lower === '/ls' || lower === 'ls') {
+    } else if (norm === 'ls') {
       printLine(
         `<span class="t-accent">Pages &amp; Pitches :</span> home, cv, unreal, unity\n` +
         `<span class="t-accent">Tools &amp; Games   :</span> fluxprime, andalas, triple-shift, neo-strife, indekos,\n` +
         `                  fish-and-fish, dgreek-cook, carnifall, duck, criminal\n` +
         `<span class="t-accent">Social &amp; Links  :</span> github, itchio (itch.io), linkedin, email, discord`
       );
-    } else if (lower === '/clear' || lower === 'clear') {
+    } else if (norm === 'clear') {
       output.innerHTML = '';
-    } else if (lower === '/chat/discord' || lower === '/discord') {
+    } else if (norm === 'chat/discord' || norm === 'discord') {
       copyDiscord();
-    } else if (lower === '/chat/email' || lower === '/email') {
+    } else if (norm === 'chat/email' || norm === 'email' || norm === 'gmail') {
       openGmail();
-    } else if (/^\/?open[\/\s]+/.test(lower)) {
-      const target = lower
-        .replace(/^\/?open[\/\s]+/, '')
-        .replace(/\/+$/, '')
-        .replace(/\.md$|\.html$/, '')
-        .trim();
-
-      if (target === 'email' || target === 'gmail' || target === 'mail') {
-        openGmail();
-      } else if (target === 'discord' || target === 'dc') {
-        copyDiscord();
-      } else if (target in externalLinks) {
-        const url = externalLinks[target];
-        printLine(`<span class="t-user">[EXTERNAL]</span> Opening <a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>...`);
-        openExternal(url);
-      } else if (target in internalFiles) {
-        const dest = baseUrl + internalFiles[target];
-        printLine(`<span class="t-user">[OPENING]</span> Navigating to <span class="t-path">${dest}</span>...`);
-        setTimeout(() => { window.location.href = dest; }, 200);
-      } else {
-        printLine(`<span class="t-accent">[404]</span> Target "<b>${target}</b>" not found. Type <span class="t-key">/ls</span> to see available targets.`);
-      }
+    } else if (norm.startsWith('open/') || norm.startsWith('open ')) {
+      resolveTarget(norm.replace(/^open[\/\s]+/, ''));
+    } else if (norm in externalLinks || norm in internalFiles) {
+      resolveTarget(norm);
     } else {
       printLine(`<span class="t-accent">[ERR]</span> Unknown command: "${cmd}". Type <span class="t-key">/help</span> for available commands.`);
     }
@@ -232,8 +255,9 @@ document.addEventListener('DOMContentLoaded', () => {
       e.preventDefault();
       const val = input.value.toLowerCase();
       if (!val) return;
-      const match = allCommands.find(c => c.startsWith(val));
-      if (match) input.value = match;
+      const prefixed = val.startsWith('/') ? val : '/' + val;
+      const match = allCommands.find(c => c.startsWith(prefixed));
+      if (match) input.value = val.startsWith('/') ? match : match.slice(1);
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
       if (histIdx > 0) input.value = history[--histIdx];
