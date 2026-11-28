@@ -1,0 +1,24 @@
+<div class="cli-dock" id="cli-terminal">
+  <div class="cli-header">
+    <span class="cli-title"><span class="cli-dot"></span> xtripsy-shell — press [ ` ] or [ ~ ] anywhere to type</span>
+    <button type="button" class="cli-toggle" id="cli-toggle-btn" title="Minimize / Expand">_</button>
+  </div>
+  <div class="cli-body">
+    <div class="cli-output" id="cli-output"></div>
+    <div class="cli-input-row">
+      <span><span class="t-user">visitor@xtripsy</span><span class="t-dim">:</span><span class="t-path">~</span>$</span>
+      <input type="text" id="cli-input" class="cli-input" placeholder="Type /help, /open/cv, /open/github, or /chat/email..." autocomplete="off" spellcheck="false">
+    </div>
+    <div class="cli-hints">
+      <span>Quick:</span>
+      <span class="cli-chip" onclick="runCliCmd('/help')">/help</span>
+      <span class="cli-chip" onclick="runCliCmd('/ls')">/ls</span>
+      <span class="cli-chip" onclick="runCliCmd('/open/home')">/open/home</span>
+      <span class="cli-chip" onclick="runCliCmd('/open/cv')">/open/cv</span>
+      <span class="cli-chip" onclick="runCliCmd('/open/github')">/open/github</span>
+      <span class="cli-chip" onclick="runCliCmd('/open/itchio')">/open/itchio</span>
+      <span class="cli-chip" onclick="runCliCmd('/open/linkedin')">/open/linkedin</span>
+      <span class="cli-chip" onclick="runCliCmd('/open/email')">/open/email</span>
+    </div>
+  </div>
+</div>
