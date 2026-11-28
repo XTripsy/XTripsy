@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!video.hasAttribute('preload')) video.setAttribute('preload', 'metadata');
   });
 
-  // 4. Floating Interactive CLI Shell
+  // 4. Floating Interactive CLI Shell (Persistent Session State)
   const emailAddr = ['epoch.aditya.flux', 'gmail.com'].join('@');
   const githubUrl = ['https:', '', 'github.com', 'XTripsy'].join('/');
   const itchUrl = ['https:', '', 'aditya-muhammad-ifanrus.itch.io', ''].join('/');
@@ -54,6 +54,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const toggleBtn = document.getElementById('cli-toggle-btn');
 
   if (!input || !terminal) return;
+
+  const CLI_OUT_KEY = 'cli_output_html';
+  const CLI_HIST_KEY = 'cli_cmd_history';
 
   const internalFiles = {
     'home': '',
@@ -101,6 +104,28 @@ document.addEventListener('DOMContentLoaded', () => {
   let history = [];
   let histIdx = -1;
 
+  function saveCliState() {
+    try {
+      sessionStorage.setItem(CLI_OUT_KEY, output.innerHTML);
+      sessionStorage.setItem(CLI_HIST_KEY, JSON.stringify(history.slice(-50)));
+    } catch (_) {}
+  }
+
+  function restoreCliState() {
+    try {
+      const savedOut = sessionStorage.getItem(CLI_OUT_KEY);
+      if (savedOut !== null) {
+        output.innerHTML = savedOut;
+        output.scrollTop = output.scrollHeight;
+      }
+      const savedHist = JSON.parse(sessionStorage.getItem(CLI_HIST_KEY) || '[]');
+      if (Array.isArray(savedHist)) {
+        history = savedHist;
+        histIdx = history.length;
+      }
+    } catch (_) {}
+  }
+
   function setMinimized(min) {
     terminal.classList.toggle('minimized', min);
     toggleBtn.textContent = min ? '+' : '_';
@@ -108,9 +133,16 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!min) input.focus();
   }
 
-  if (sessionStorage.getItem('cli_minimized') === '1') {
-    setMinimized(true);
-  }
+  // Pulihkan tampilan output, history, dan status minimize saat halaman dibuka / di-Back
+  restoreCliState();
+  setMinimized(sessionStorage.getItem('cli_minimized') === '1');
+
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) {
+      restoreCliState();
+      setMinimized(sessionStorage.getItem('cli_minimized') === '1');
+    }
+  });
 
   toggleBtn.addEventListener('click', (e) => {
     e.stopPropagation();
@@ -139,6 +171,7 @@ document.addEventListener('DOMContentLoaded', () => {
     div.innerHTML = html;
     output.appendChild(div);
     output.scrollTop = output.scrollHeight;
+    saveCliState();
     return div;
   }
 
@@ -197,6 +230,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     history.push(cmd);
     histIdx = history.length;
+    saveCliState();
     printLine(`<span class="t-key">$ ${cmd.replace(/</g, '&lt;')}</span>`);
 
     const norm = cmd.toLowerCase().replace(/^\/+|\/+$/g, '');
@@ -219,6 +253,7 @@ document.addEventListener('DOMContentLoaded', () => {
       );
     } else if (norm === 'clear') {
       output.innerHTML = '';
+      saveCliState();
     } else if (norm === 'chat/discord' || norm === 'discord') {
       copyDiscord();
     } else if (norm === 'chat/email' || norm === 'email' || norm === 'gmail') {
