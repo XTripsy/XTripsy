@@ -97,7 +97,6 @@ document.addEventListener('DOMContentLoaded', () => {
     { cmd: '/open/neo-strife', desc: 'Pure C++ FPS & card CC system' },
     { cmd: '/open/indekos', desc: 'Unity commercial life-sim lead dev' },
     { cmd: '/open/fish-and-fish', desc: 'OpenGL C++ custom loop & ECS' },
-    { cmd: '/open/shooter', desc: 'Multiplayer / shooter prototype' },
     { cmd: '/open/dgreek-cook', desc: 'Co-op cooking FSM (UE & Unity)' },
     { cmd: '/open/carnifall', desc: 'Tower defense FSM & pooling' },
     { cmd: '/open/duck', desc: 'UE 3D platformer & Behavior Tree' },
