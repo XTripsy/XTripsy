@@ -200,21 +200,32 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  function setMinimized(min) {
+  const isMobileView = window.matchMedia('(max-width: 640px)').matches;
+
+  function shouldMinimizeOnLoad() {
+    const saved = sessionStorage.getItem('cli_minimized');
+    return saved === '1' || (saved === null && isMobileView);
+  }
+
+  function applyMinimizeVisual(min) {
     terminal.classList.toggle('minimized', min);
     toggleBtn.textContent = min ? '+' : '_';
-    sessionStorage.setItem('cli_minimized', min ? '1' : '0');
     if (min) hideSuggestions();
-    else input.focus();
+  }
+
+  function setMinimized(min) {
+    applyMinimizeVisual(min);
+    sessionStorage.setItem('cli_minimized', min ? '1' : '0');
+    if (!min) input.focus();
   }
 
   restoreCliState();
-  setMinimized(sessionStorage.getItem('cli_minimized') === '1');
+  applyMinimizeVisual(shouldMinimizeOnLoad());
 
   window.addEventListener('pageshow', (e) => {
     if (e.persisted) {
       restoreCliState();
-      setMinimized(sessionStorage.getItem('cli_minimized') === '1');
+      applyMinimizeVisual(shouldMinimizeOnLoad());
     }
   });
 
