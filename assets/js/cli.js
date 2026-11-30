@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!video.hasAttribute('preload')) video.setAttribute('preload', 'metadata');
   });
 
-  // 3.5. Auto Zebra-Striping for all YAML spec blocks, key-value blocks, & tree -L 2
+  // 3.5. Auto Zebra-Striping & Hanging Indent for YAML specs, whoami, pitches, & tree -L 2
   document.querySelectorAll('pre').forEach(pre => {
     const codeEl = pre.querySelector('code');
     const isSpecBlock = codeEl !== null;
@@ -56,7 +56,6 @@ document.addEventListener('DOMContentLoaded', () => {
     let openTags = [];
 
     const stripedHtml = rawLines.map(line => {
-      // Tutup dan buka ulang tag <span> yang melintasi baris agar HTML tidak rusak
       const prefix = openTags.join('');
       const tagMatches = line.match(/<\/?span\b[^>]*>/gi) || [];
       tagMatches.forEach(tag => {
@@ -70,9 +69,20 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!plain || plain === '.' || plain === '│' || plain === '├──' || plain === '└──' || plain.includes('$ ')) {
         return `<span class="spec-line">${balancedLine || ' '}</span>`;
       }
+
+      // Hitung posisi kolom setelah '— ' atau ': ' untuk hanging indent saat teks turun ke bawah
+      const rawPlain = balancedLine.replace(/<[^>]+>/g, '');
+      const emDashPos = rawPlain.indexOf('— ');
+      const colonPos = rawPlain.indexOf(': ');
+      let indentCols = 0;
+
+      if (emDashPos !== -1) indentCols = emDashPos + 2;
+      else if (colonPos !== -1) indentCols = colonPos + 2;
+
+      const indentStyle = indentCols > 0 ? ` style="--indent: ${indentCols}ch;"` : '';
       const cls = rowIdx % 2 === 0 ? 'odd' : 'even';
       rowIdx++;
-      return `<span class="spec-line ${cls}">${balancedLine}</span>`;
+      return `<span class="spec-line ${cls}"${indentStyle}>${balancedLine}</span>`;
     }).join('');
 
     target.innerHTML = `<span class="zebra-wrap">${stripedHtml}</span>`;
