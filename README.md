@@ -1,4 +1,4 @@
-<pre>
+<pre class="mobile-wrap">
 <span class="t-user">xtripsy@github</span><span class="t-dim">:</span><span class="t-path">~</span>$ whoami --verbose
 <span class="t-dim">.
 ├──</span> <span class="t-key">Name</span>       <span class="t-dim">—</span> <span class="t-accent">Aditya Muhammad Ifanrus</span> (XTripsy)
