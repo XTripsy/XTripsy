@@ -33,13 +33,14 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!video.hasAttribute('preload')) video.setAttribute('preload', 'metadata');
   });
 
-  // 3.5. Auto Zebra-Striping & Hanging Indent for YAML specs, whoami, pitches, & tree -L 2
+  // 3.5. Auto Zebra-Striping & Hanging Indent for YAML specs, whoami, pitches, CV, & trees
   document.querySelectorAll('pre').forEach(pre => {
     const codeEl = pre.querySelector('code');
     const isSpecBlock = codeEl !== null;
     const isTerminalTree = !isSpecBlock && (
       pre.querySelector('.t-key') !== null ||
-      pre.querySelector('.t-user') !== null
+      pre.querySelector('.t-user') !== null ||
+      pre.querySelector('.t-dim') !== null
     );
 
     if (!isSpecBlock && !isTerminalTree) return;
@@ -70,14 +71,19 @@ document.addEventListener('DOMContentLoaded', () => {
         return `<span class="spec-line">${balancedLine || ' '}</span>`;
       }
 
-      // Hanging indent hanya untuk label key-value pendek di kiri (<= 20 karakter)
       const rawPlain = balancedLine.replace(/<[^>]+>/g, '');
       const emDashPos = rawPlain.indexOf('— ');
       const colonPos = rawPlain.indexOf(': ');
+      const treePos = rawPlain.indexOf('── ');
       let indentCols = 0;
 
-      if (emDashPos !== -1 && emDashPos + 2 <= 20) indentCols = emDashPos + 2;
-      else if (colonPos !== -1 && colonPos + 2 <= 20) indentCols = colonPos + 2;
+      if (emDashPos !== -1 && emDashPos + 2 <= 20) {
+        indentCols = emDashPos + 2; // Sejajar setelah '— ' (whoami, Candidate, Role Pitch)
+      } else if (colonPos !== -1 && colonPos + 2 <= 20) {
+        indentCols = colonPos + 2;  // Sejajar setelah ': ' (Studio Pain, My Proof, YAML specs)
+      } else if (treePos !== -1) {
+        indentCols = treePos + 3;   // Sejajar setelah '├── ' / '└── ' (CV Experience & tree -L 1/2)
+      }
 
       const indentStyle = indentCols > 0 ? ` style="--indent: ${indentCols}ch;"` : '';
       const cls = rowIdx % 2 === 0 ? 'odd' : 'even';
