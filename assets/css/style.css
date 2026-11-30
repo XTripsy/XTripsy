@@ -293,8 +293,8 @@ pre.zebra-enabled {
   }
 
   .spec-line {
-    padding: 3px 10px 3px calc(10px + var(--indent, 0ch));
-    text-indent: calc(-1 * var(--indent, 0ch));
+    padding: 3px 10px 3px calc(10px + min(var(--indent, 0ch), 19ch));
+    text-indent: calc(-1 * min(var(--indent, 0ch), 19ch));
   }
 
   /* Khusus kotak whoami / pitches: biarkan teks panjang & link turun ke bawah agar tidak terpotong */
