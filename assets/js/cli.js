@@ -70,14 +70,14 @@ document.addEventListener('DOMContentLoaded', () => {
         return `<span class="spec-line">${balancedLine || ' '}</span>`;
       }
 
-      // Hitung posisi kolom setelah '— ' atau ': ' untuk hanging indent saat teks turun ke bawah
+      // Hanging indent hanya untuk label key-value pendek di kiri (<= 20 karakter)
       const rawPlain = balancedLine.replace(/<[^>]+>/g, '');
       const emDashPos = rawPlain.indexOf('— ');
       const colonPos = rawPlain.indexOf(': ');
       let indentCols = 0;
 
-      if (emDashPos !== -1) indentCols = emDashPos + 2;
-      else if (colonPos !== -1) indentCols = colonPos + 2;
+      if (emDashPos !== -1 && emDashPos + 2 <= 20) indentCols = emDashPos + 2;
+      else if (colonPos !== -1 && colonPos + 2 <= 20) indentCols = colonPos + 2;
 
       const indentStyle = indentCols > 0 ? ` style="--indent: ${indentCols}ch;"` : '';
       const cls = rowIdx % 2 === 0 ? 'odd' : 'even';
