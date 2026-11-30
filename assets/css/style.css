@@ -234,14 +234,20 @@ hr { border: 0; border-top: 1px solid #30363d; margin: 24px 0; }
   color: #e6edf3;
 }
 
-/* Automatic Zebra-Striped Spec Lines (Desktop & Mobile) */
+/* Automatic Zebra-Striped Spec Lines & Hanging Indent (Desktop & Mobile) */
 pre.zebra-enabled {
   padding: 10px 0;
 }
 
+.zebra-wrap {
+  display: inline-block;
+  min-width: 100%;
+}
+
 .spec-line {
   display: block;
-  padding: 3px 16px;
+  padding: 3px 16px 3px calc(16px + var(--indent, 0ch));
+  text-indent: calc(-1 * var(--indent, 0ch));
 }
 
 .spec-line.odd {
@@ -279,7 +285,8 @@ pre.zebra-enabled {
   }
 
   .spec-line {
-    padding: 3px 10px;
+    padding: 3px 10px 3px calc(10px + var(--indent, 0ch));
+    text-indent: calc(-1 * var(--indent, 0ch));
   }
 
   /* Khusus kotak whoami / pitches: biarkan teks panjang & link turun ke bawah agar tidak terpotong */
