@@ -234,6 +234,24 @@ hr { border: 0; border-top: 1px solid #30363d; margin: 24px 0; }
   color: #e6edf3;
 }
 
+/* Automatic Zebra-Striped Spec Lines (Desktop & Mobile) */
+pre.zebra-enabled {
+  padding: 10px 0;
+}
+
+.spec-line {
+  display: block;
+  padding: 3px 16px;
+}
+
+.spec-line.odd {
+  background-color: #161b22;
+}
+
+.spec-line.even {
+  background-color: #212832;
+}
+
 /* Mobile Responsive (Layar HP <= 640px) */
 @media (max-width: 640px) {
   .hide-mobile {
@@ -241,9 +259,9 @@ hr { border: 0; border-top: 1px solid #30363d; margin: 24px 0; }
   }
 
   body {
-    font-size: 14.5px;
-    margin: 16px auto;
-    padding: 0 12px 140px;
+    font-size: 14px;
+    margin: 12px auto;
+    padding: 0 10px 110px;
   }
 
   h1 { font-size: 1.35rem; }
@@ -251,15 +269,41 @@ hr { border: 0; border-top: 1px solid #30363d; margin: 24px 0; }
   h3 { font-size: 1.05rem; }
 
   pre {
-    padding: 10px 12px;
-    font-size: 11.5px;
+    padding: 10px;
+    font-size: 11px;
     line-height: 1.45;
+  }
+
+  pre.zebra-enabled {
+    padding: 8px 0;
+  }
+
+  .spec-line {
+    padding: 3px 10px;
+  }
+
+  /* Khusus kotak whoami / pitches: biarkan teks panjang & link turun ke bawah agar tidak terpotong */
+  pre.mobile-wrap {
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  /* Kartu Neofetch SVG: beri lebar minimum agar teks stats tetap tajam & bisa di-swipe */
+  .neofetch-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .neofetch-wrap img {
+    min-width: 580px;
+    max-width: none;
   }
 
   details {
     padding: 10px 12px;
   }
 
+  /* Floating Terminal di Layar Sentuh */
   .cli-dock {
     left: 8px;
     right: 8px;
@@ -320,6 +364,15 @@ hr { border: 0; border-top: 1px solid #30363d; margin: 24px 0; }
     border-color: #d0d7de;
     color: #1f2328;
     white-space: pre-wrap;
+  }
+  .spec-line {
+    padding: 2px 8px;
+  }
+  .spec-line.odd {
+    background-color: #ffffff;
+  }
+  .spec-line.even {
+    background-color: #f3f4f6;
   }
   a { color: #111827; text-decoration: none; }
   .t-user, .t-path, .t-key, .t-accent, .t-hl { color: #111827; }
