@@ -36,10 +36,10 @@ document.addEventListener('DOMContentLoaded', () => {
   // 3.5. Auto Zebra-Striping for all YAML spec blocks, key-value blocks, & tree -L 2
   document.querySelectorAll('pre').forEach(pre => {
     const codeEl = pre.querySelector('code');
-    const isSpecBlock = codeEl !== null; // Blok ```yaml di games, tools, pitches, cv
+    const isSpecBlock = codeEl !== null;
     const isTerminalTree = !isSpecBlock && (
-      pre.querySelector('.t-key') !== null || // Blok whoami / pitches
-      pre.querySelector('.t-user') !== null   // Blok ~/portfolio$ tree -L 2
+      pre.querySelector('.t-key') !== null ||
+      pre.querySelector('.t-user') !== null
     );
 
     if (!isSpecBlock && !isTerminalTree) return;
@@ -47,22 +47,32 @@ document.addEventListener('DOMContentLoaded', () => {
     const target = isSpecBlock ? codeEl : pre;
     const rawLines = target.innerHTML.split(/\r?\n/);
 
-    // Hapus baris kosong di paling awal atau paling akhir
     while (rawLines.length && rawLines[0].trim() === '') rawLines.shift();
     while (rawLines.length && rawLines[rawLines.length - 1].trim() === '') rawLines.pop();
 
     if (rawLines.length < 2) return;
 
     let rowIdx = 0;
+    let openTags = [];
+
     const stripedHtml = rawLines.map(line => {
-      const plain = line.replace(/<[^>]+>/g, '').trim();
-      // Baris header prompt ($ whoami / $ tree), titik tunggal (.), atau pemisah vertikal (│) tidak ikut di-zebra
-      if (!plain || plain === '.' || plain === '│' || plain.includes('$ ')) {
-        return `<span class="spec-line">${line || ' '}</span>`;
+      // Tutup dan buka ulang tag <span> yang melintasi baris agar HTML tidak rusak
+      const prefix = openTags.join('');
+      const tagMatches = line.match(/<\/?span\b[^>]*>/gi) || [];
+      tagMatches.forEach(tag => {
+        if (tag.startsWith('</')) openTags.pop();
+        else openTags.push(tag);
+      });
+      const suffix = '</span>'.repeat(openTags.length);
+      const balancedLine = prefix + line + suffix;
+
+      const plain = balancedLine.replace(/<[^>]+>/g, '').trim();
+      if (!plain || plain === '.' || plain === '│' || plain === '├──' || plain === '└──' || plain.includes('$ ')) {
+        return `<span class="spec-line">${balancedLine || ' '}</span>`;
       }
       const cls = rowIdx % 2 === 0 ? 'odd' : 'even';
       rowIdx++;
-      return `<span class="spec-line ${cls}">${line}</span>`;
+      return `<span class="spec-line ${cls}">${balancedLine}</span>`;
     }).join('');
 
     target.innerHTML = `<span class="zebra-wrap">${stripedHtml}</span>`;
