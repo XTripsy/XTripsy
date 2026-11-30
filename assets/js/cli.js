@@ -33,6 +33,39 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!video.hasAttribute('preload')) video.setAttribute('preload', 'metadata');
   });
 
+  // 3.5. Auto Zebra-Striping for all YAML spec blocks & key-value terminal blocks
+  document.querySelectorAll('pre').forEach(pre => {
+    const codeEl = pre.querySelector('code');
+    const isSpecBlock = codeEl !== null; // Blok ```yaml di games, tools, pitches, cv
+    const isTerminalTree = !isSpecBlock && pre.querySelector('.t-key') !== null; // Blok whoami / pitches
+
+    if (!isSpecBlock && !isTerminalTree) return;
+
+    const target = isSpecBlock ? codeEl : pre;
+    const rawLines = target.innerHTML.split(/\r?\n/);
+
+    // Hapus baris kosong di paling awal atau paling akhir
+    while (rawLines.length && rawLines[0].trim() === '') rawLines.shift();
+    while (rawLines.length && rawLines[rawLines.length - 1].trim() === '') rawLines.pop();
+
+    if (rawLines.length < 2) return;
+
+    let rowIdx = 0;
+    const stripedHtml = rawLines.map(line => {
+      const plain = line.replace(/<[^>]+>/g, '').trim();
+      // Baris header prompt ($ whoami) atau titik tunggal (.) tidak ikut di-zebra
+      if (!plain || plain === '.' || plain.includes('$ ')) {
+        return `<span class="spec-line">${line || ' '}</span>`;
+      }
+      const cls = rowIdx % 2 === 0 ? 'odd' : 'even';
+      rowIdx++;
+      return `<span class="spec-line ${cls}">${line}</span>`;
+    }).join('');
+
+    target.innerHTML = stripedHtml;
+    pre.classList.add('zebra-enabled');
+  });
+
   // 4. Lightweight Persistent CLI Shell + Slash Suggestion Popup
   const emailAddr = ['epoch.aditya.flux', 'gmail.com'].join('@');
   const githubUrl = ['https:', '', 'github.com', 'XTripsy'].join('/');
