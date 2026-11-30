@@ -234,6 +234,65 @@ hr { border: 0; border-top: 1px solid #30363d; margin: 24px 0; }
   color: #e6edf3;
 }
 
+/* Mobile Responsive (Layar HP <= 640px) */
+@media (max-width: 640px) {
+  .hide-mobile {
+    display: none;
+  }
+
+  body {
+    font-size: 14.5px;
+    margin: 16px auto;
+    padding: 0 12px 140px;
+  }
+
+  h1 { font-size: 1.35rem; }
+  h2 { font-size: 1.15rem; }
+  h3 { font-size: 1.05rem; }
+
+  pre {
+    padding: 10px 12px;
+    font-size: 11.5px;
+    line-height: 1.45;
+  }
+
+  details {
+    padding: 10px 12px;
+  }
+
+  .cli-dock {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    width: auto;
+    transform: none;
+  }
+
+  .cli-header {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  .cli-body {
+    padding: 8px 10px;
+  }
+
+  .cli-input-row {
+    font-size: 12px;
+  }
+
+  .cli-hints {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 6px;
+    overflow-x: auto;
+    white-space: nowrap;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
 /* Dual-Mode Print (Screen Terminal vs ATS Print Layout) */
 .print-only { display: none; }
 
