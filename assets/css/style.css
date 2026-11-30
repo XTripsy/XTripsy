@@ -43,17 +43,45 @@ pre code {
   white-space: pre-wrap;
   word-break: break-word;
 }
+img, video { max-width: 100%; height: auto; border-radius: 6px; }
+details img { margin-top: 12px; display: block; }
+hr { border: 0; border-top: 1px solid #30363d; margin: 24px 0; }
+
+/* Justified Text & Consistent Padding untuk Paragraf, List, & Details */
+p, li {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+}
+
+p {
+  padding: 2px 6px;
+  margin: 10px 0;
+}
+
+ul, ol {
+  padding-left: 24px;
+  padding-right: 6px;
+}
+
+li {
+  margin-bottom: 6px;
+}
+
 details {
   background-color: #161b22;
   border: 1px solid #30363d;
   border-radius: 6px;
-  padding: 12px 16px;
+  padding: 14px 18px;
   margin: 16px 0;
+  text-align: justify;
 }
-summary { cursor: pointer; color: #e6edf3; }
-img, video { max-width: 100%; height: auto; border-radius: 6px; }
-details img { margin-top: 12px; display: block; }
-hr { border: 0; border-top: 1px solid #30363d; margin: 24px 0; }
+
+summary {
+  cursor: pointer;
+  color: #e6edf3;
+  text-align: left;
+}
 
 /* Semantic Terminal Hierarchy */
 .t-user   { color: #7ee787; font-weight: bold; }
@@ -246,7 +274,7 @@ pre.zebra-enabled {
 
 .spec-line {
   display: block;
-  padding: 3px 16px 3px calc(16px + var(--indent, 0ch));
+  padding: 4px 16px 4px calc(16px + var(--indent, 0ch));
   text-indent: calc(-1 * var(--indent, 0ch));
 }
 
@@ -274,8 +302,17 @@ pre.zebra-enabled {
   h2 { font-size: 1.15rem; }
   h3 { font-size: 1.05rem; }
 
+  p {
+    padding: 2px 4px;
+  }
+
+  ul, ol {
+    padding-left: 20px;
+    padding-right: 4px;
+  }
+
   pre {
-    padding: 10px;
+    padding: 10px 12px;
     font-size: 11px;
     line-height: 1.45;
     white-space: pre-wrap;
@@ -293,7 +330,7 @@ pre.zebra-enabled {
   }
 
   .spec-line {
-    padding: 3px 10px 3px calc(10px + min(var(--indent, 0ch), 19ch));
+    padding: 4px 12px 4px calc(12px + min(var(--indent, 0ch), 19ch));
     text-indent: calc(-1 * min(var(--indent, 0ch), 19ch));
   }
 
@@ -315,7 +352,7 @@ pre.zebra-enabled {
   }
 
   details {
-    padding: 10px 12px;
+    padding: 12px 14px;
   }
 
   /* Floating Terminal di Layar Sentuh */
