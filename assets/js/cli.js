@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!video.hasAttribute('preload')) video.setAttribute('preload', 'metadata');
   });
 
-  // 3.5. Auto Zebra-Striping & Hanging Indent for YAML specs, whoami, pitches, CV, & trees
+  // 3.5. Auto Zebra-Striping & Hanging Indent for YAML specs, whoami, pitches, CV, & all trees
   document.querySelectorAll('pre').forEach(pre => {
     const codeEl = pre.querySelector('code');
     const isSpecBlock = codeEl !== null;
@@ -71,18 +71,23 @@ document.addEventListener('DOMContentLoaded', () => {
         return `<span class="spec-line">${balancedLine || ' '}</span>`;
       }
 
-      const rawPlain = balancedLine.replace(/<[^>]+>/g, '');
+      const rawPlain = balancedLine
+        .replace(/<[^>]+>/g, '')
+        .replace(/&amp;/g, '&')
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>');
+
       const emDashPos = rawPlain.indexOf('— ');
       const colonPos = rawPlain.indexOf(': ');
-      const treePos = rawPlain.indexOf('── ');
+      const treeMatch = rawPlain.match(/^[\s│├└─]+/);
       let indentCols = 0;
 
       if (emDashPos !== -1 && emDashPos + 2 <= 20) {
         indentCols = emDashPos + 2; // Sejajar setelah '— ' (whoami, Candidate, Role Pitch)
       } else if (colonPos !== -1 && colonPos + 2 <= 20) {
         indentCols = colonPos + 2;  // Sejajar setelah ': ' (Studio Pain, My Proof, YAML specs)
-      } else if (treePos !== -1) {
-        indentCols = treePos + 3;   // Sejajar setelah '├── ' / '└── ' (CV Experience & tree -L 1/2)
+      } else if (treeMatch && /[│├└─]/.test(treeMatch[0])) {
+        indentCols = treeMatch[0].length; // Sejajar setelah seluruh simbol tree (├──, └──, │) dengan/tanpa spasi
       }
 
       const indentStyle = indentCols > 0 ? ` style="--indent: ${indentCols}ch;"` : '';
