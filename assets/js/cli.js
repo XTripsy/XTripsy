@@ -33,11 +33,14 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!video.hasAttribute('preload')) video.setAttribute('preload', 'metadata');
   });
 
-  // 3.5. Auto Zebra-Striping for all YAML spec blocks & key-value terminal blocks
+  // 3.5. Auto Zebra-Striping for all YAML spec blocks, key-value blocks, & tree -L 2
   document.querySelectorAll('pre').forEach(pre => {
     const codeEl = pre.querySelector('code');
     const isSpecBlock = codeEl !== null; // Blok ```yaml di games, tools, pitches, cv
-    const isTerminalTree = !isSpecBlock && pre.querySelector('.t-key') !== null; // Blok whoami / pitches
+    const isTerminalTree = !isSpecBlock && (
+      pre.querySelector('.t-key') !== null || // Blok whoami / pitches
+      pre.querySelector('.t-user') !== null   // Blok ~/portfolio$ tree -L 2
+    );
 
     if (!isSpecBlock && !isTerminalTree) return;
 
@@ -53,8 +56,8 @@ document.addEventListener('DOMContentLoaded', () => {
     let rowIdx = 0;
     const stripedHtml = rawLines.map(line => {
       const plain = line.replace(/<[^>]+>/g, '').trim();
-      // Baris header prompt ($ whoami) atau titik tunggal (.) tidak ikut di-zebra
-      if (!plain || plain === '.' || plain.includes('$ ')) {
+      // Baris header prompt ($ whoami / $ tree), titik tunggal (.), atau pemisah vertikal (│) tidak ikut di-zebra
+      if (!plain || plain === '.' || plain === '│' || plain.includes('$ ')) {
         return `<span class="spec-line">${line || ' '}</span>`;
       }
       const cls = rowIdx % 2 === 0 ? 'odd' : 'even';
@@ -62,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return `<span class="spec-line ${cls}">${line}</span>`;
     }).join('');
 
-    target.innerHTML = stripedHtml;
+    target.innerHTML = `<span class="zebra-wrap">${stripedHtml}</span>`;
     pre.classList.add('zebra-enabled');
   });
 
