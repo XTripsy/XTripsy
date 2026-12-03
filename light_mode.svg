@@ -49,7 +49,7 @@
   <text x="410" y="52">
     <tspan x="410" dy="0"><tspan class="header">xtripsy@github</tspan> <tspan class="dots">-------------------------------------------</tspan></tspan>
     <tspan x="410" dy="19"><tspan class="key">OS:</tspan><tspan class="dots"> ........................................... </tspan><tspan class="val">Windows 11</tspan></tspan>
-    <tspan x="410" dy="19"><tspan class="key">Uptime:</tspan><tspan class="dots" id="uptime_dots"> ........................ </tspan><tspan class="val" id="uptime">22 years, 4 months, 1 day</tspan></tspan>
+    <tspan x="410" dy="19"><tspan class="key">Uptime:</tspan><tspan class="dots" id="uptime_dots"> ....................... </tspan><tspan class="val" id="uptime">22 years, 4 months, 2 days</tspan></tspan>
     <tspan x="410" dy="19"><tspan class="key">Host:</tspan><tspan class="dots"> ...................................... </tspan><tspan class="val">Game Industry</tspan></tspan>
     <tspan x="410" dy="19"><tspan class="key">Kernel:</tspan><tspan class="dots"> ..................... </tspan><tspan class="val">Engine &amp; Gameplay Programmer</tspan></tspan>
     <tspan x="410" dy="19"><tspan class="key">Engines:</tspan><tspan class="dots"> ..................... </tspan><tspan class="val">Unreal Engine, Unity, Godot</tspan></tspan>
