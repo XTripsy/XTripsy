@@ -1,9 +1,9 @@
 [← cd ~/portfolio](../../README.md)
 
-# `$ cat ~/games/shooter.md`
+# `$ cat ~/games/fish and fish.md`
 
 ```yaml
-Project          : Shooter (Networked OpenGL Game)
+Project          : fish and fish (Networked OpenGL Game)
 Status           : Prototype / Academic Project
 Context          : 3-Person Team Project
 Platform         : PC (Windows)
@@ -15,7 +15,7 @@ Timeline         : October 2025 - November 2025
 ```
 
 ### Visual Showcase
-![Gameplay GIF Shooter](shooter-gif.gif)
+![Gameplay GIF Shooter](fish-and-fish-gif.gif)
 
 ```yaml
 Showcase      : Custom C++ OpenGL shooter decoupled from a backend GameAPI for networked state sync
@@ -42,7 +42,7 @@ Net Boundary  : Decoupled engine/game loop cleanly isolated from Integration/ & 
 <summary><b>📂 Inspect Engine & Game Architecture (<code>$ tree Source</code>)</b></summary>
 
 ```text
-├───Shooter (C++ OpenGL Client — Core Loop & Rendering)
+├───FishAndFish (C++ OpenGL Client — Core Loop & Rendering)
 │   ├───core
 │   │   ├───engine
 │   │   │   ├───factory
