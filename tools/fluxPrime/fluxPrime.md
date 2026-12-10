@@ -10,34 +10,25 @@ Context          : Personal Project / Engine R&D
 Platform         : PC (Windows)
 Engine           : Unreal Engine 5.6
 Language         : C++ (DOD, SoA, StructUtils, GameplayTags)
-Role             : Engine & Systems Programmer
+Role             : Gameplay & Systems Programmer
 Version Control  : Git
 Timeline         : July 2026 - Now
 ```
 
 ### Editor & Runtime Showcase
-<!-- SERET & LEPAS (DRAG & DROP) GIF / VIDEO .MP4 SIMULASI RIBUAN AGENT ATAU PROFILER DI BARIS BAWAH INI -->
-
-
 ```yaml
 Showcase      : High-performance, ECS-inspired crowd simulation plugin for Unreal Engine 5.6
-Highlights    : Tag-addressed SoA memory pools, AnimToTexture (VAT), ISMC batching & Dumb Client netcode
+Highlights    : Tag-addressed SoA memory pools, AnimToTexture (VAT), ISMC batching & quantized netcode
+Media Status  : Demo video & Unreal Insights profiler captures in preparation
 ```
-
-<details>
-<summary><b>📸 View Screenshot Gallery (0)</b></summary>
-<br>
-
-</details>
 
 ---
 
-### Problem & Workflow Impact
+### Problem & Technical Outcome
 ```yaml
-The Bottleneck : Per-agent AActor/UObject ticking, SkeletalMesh evaluation & Chaos Physics collapse frame times at scale
-The Solution   : Built a Data-Oriented Design (DOD) runtime using contiguous SoA buffers, VAT & batched ISMC rendering
-Designer Flow  : Modular UPrimaryDataAsset & FInstancedStruct presets allow swapping systems/FSM states without C++ edits
-Impact         : O(1) swap-based pool compaction, physics-free grid raycasts & 10 Hz quantized batched replication
+Problem        : Per-agent AActor/UObject ticking, SkeletalMesh evaluation & Chaos Physics bottleneck frame times at scale
+Implementation : Implemented a DOD runtime using contiguous SoA buffers, VAT, batched ISMC & UPrimaryDataAsset presets
+Outcome        : Reduced heap fragmentation and skeletal/physics overhead via O(1) pool compaction & 10 Hz quantized replication
 ```
 
 ---
@@ -89,15 +80,6 @@ Networking     : Server-authoritative "Dumb Client" replication using 10 Hz FVec
 ```
 
 </details>
-
----
-
-### Technical Challenges & Solutions
-```yaml
-Challenge     : Simulating, networking, and rendering massive crowds in UE5 without per-agent Actor/Physics overhead
-Solution      : Replaced AActor lifecycles & Chaos bodies with tag-addressed SoA pools, prefix-sum grid & VAT/ISMC
-Result        : Eliminated heap fragmentation and skeletal/physics bottlenecks while keeping Editor authoring modular
-```
 
 ---
 

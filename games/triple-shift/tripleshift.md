@@ -23,14 +23,25 @@ Highlights    : OpenGL graphics pipeline (Shaders, VAO/VBO/EBO), ECS architectur
 ```
 
 <details>
-<summary><b>📸 View Screenshot Gallery (3)</b></summary>
+<summary><b>📸 View Screenshot Gallery &amp; Gameplay Video</b></summary>
 <br>
+
+<video controls preload="metadata" src="tripleshift-gameplay.mp4"></video>
 
 ![Screenshot Triple Shift 1](gameplay-1.png)
 ![Screenshot Triple Shift 2](gameplay-2.png)
 ![Screenshot Triple Shift 3](gameplay-3.png)
 
 </details>
+
+---
+
+### Problem & Technical Outcome
+```yaml
+Problem        : Implementing a responsive 2D puzzle engine in C++ without relying on commercial engine abstractions
+Implementation : Built a custom OpenGL rendering pipeline, Entity Component System (ECS) & JSON level loader
+Outcome        : Decoupled game logic from rendering, maintained steady frame pacing & enabled data-driven levels
+```
 
 ---
 
@@ -73,18 +84,9 @@ Data-Driven   : JSON level serialization (mainmenu, gameplay, pause, gameover) v
 
 ---
 
-### Technical Challenges & Solutions
-```yaml
-Challenge     : Building a high-performance game engine from scratch in C++ without relying on commercial engines
-Solution      : Engineered a custom OpenGL rendering pipeline, ECS data layout, and JSON level loader
-Result        : Decoupled game logic from rendering, achieved smooth frame pacing, and enabled data-driven levels
-```
-
----
-
 ### Links & Media
 <pre>
-Full Video     : <a href="https://youtu.be/LINK_VIDEO_TRIPLE_SHIFT">https://youtu.be/LINK_VIDEO_TRIPLE_SHIFT</a>
+Full Video     : Included in gallery above (tripleshift-gameplay.mp4)
 Playable Build : -
 </pre>
 

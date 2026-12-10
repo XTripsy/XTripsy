@@ -34,6 +34,15 @@ Highlights    : Pure C++ Gameplay Framework, Card & CC Damage system, Interface-
 
 ---
 
+### Problem & Technical Outcome
+```yaml
+Problem        : Implementing full FPS gameplay, UI/HUD & card mechanics in Unreal Engine without Blueprints
+Implementation : Built pure C++ GameMode, HUD, UInterfaces & custom UDamageType subclasses from scratch
+Outcome        : Strengthened command of Unreal's C++ Gameplay Framework, header structure & decoupled interfaces
+```
+
+---
+
 ### Architecture & Gameplay Systems
 ```yaml
 Core Framework : 100% C++ Unreal Gameplay Framework (GameMode, PlayerController, Character, HUD)
@@ -58,18 +67,9 @@ Polish & Art   : C++ CameraShake classes (Attack, Damaged, Deflect), Function Li
 
 ---
 
-### Technical Challenges & Solutions
-```yaml
-Challenge     : Implementing full FPS gameplay, UI/HUD, and card mechanics in Unreal Engine without Blueprints
-Solution      : Engineered pure C++ GameMode, HUD, UInterfaces, and custom UDamageType subclasses from scratch
-Result        : Deep mastery of Unreal's C++ Gameplay Framework, memory/header structure, and decoupled systems
-```
-
----
-
 ### Links & Media
 <pre>
-Full Video     : <a href="https://youtu.be/LINK_VIDEO_NEO_STRIFE">https://youtu.be/LINK_VIDEO_NEO_STRIFE</a>
+Full Video     : -
 Playable Build : -
 </pre>
 

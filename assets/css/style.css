@@ -288,6 +288,22 @@ pre.zebra-enabled {
   background-color: #212832;
 }
 
+.cv-print-btn {
+  margin-top: 6px;
+  padding: 5px 12px;
+  background-color: #1f6feb;
+  border: 1px solid #58a6ff;
+  border-radius: 5px;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.cv-print-btn:hover {
+  background-color: #388bfd;
+}
+
 /* Mobile Responsive (Layar HP <= 640px) */
 @media (max-width: 640px) {
   .hide-mobile {

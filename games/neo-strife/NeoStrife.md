@@ -1,96 +1,78 @@
-# 🎮 Project: Neo Strife
----
+[← cd ~/portfolio](../../README.md)
 
-## 🎥 Gameplay Showcase
+# `$ cat ~/games/neo-strife.md`
 
+```yaml
+Project          : Neo Strife
+Status           : Prototype / Technical Challenge
+Context          : Personal Project
+Platform         : PC (Windows)
+Engine           : Unreal Engine
+Language         : C++ (Zero Blueprints)
+Role             : Solo Developer (Gameplay, Systems & 2D Pixel Art)
+Version Control  : Git
+Timeline         : January 2025 - February 2025
+```
+
+### Visual Showcase
 ![Gameplay GIF Neo Strife](neostrife-gif.gif)
 
-<br>
-
-## 📺 Full Gameplay Video
-
-**[➡️ Watch Full Gameplay Video on YouTube](https://youtu.be/3jmG7JlYbXE)**
-
-<br>
-
-## 📸 Screenshot Gallery
-### Gameplay:
-![Screenshot NeoStrife 1](gameplay-1.png)
-![Screenshot NeoStrife 2](gameplay-2.png)
-![Screenshot NeoStrife 3](gameplay-3.png)
-![Screenshot NeoStrife 4](gameplay-4.png)
-![Screenshot NeoStrife 5](gameplay-5.png)
-![Screenshot NeoStrife 6](gameplay-6.png)
-![Screenshot NeoStrife 7](gameplay-7.png)
-![Screenshot NeoStrife 8](gameplay-8.png)
-![Screenshot NeoStrife 9](gameplay-9.png)
-
-### Source Code:
-```text
-|
-│   Card.cpp
-│   Card.h
-│   DataCard.cpp
-│   DataCard.h
-│   NeoStrife.Build.cs
-│   NeoStrife.cpp
-│   NeoStrife.h
-│   NeoStrifeCharacter.cpp
-│   NeoStrifeCharacter.h
-│   NeoStrifeGameMode.cpp
-│   NeoStrifeGameMode.h
-│   NeoStrifeHUD.cpp
-│   NeoStrifeHUD.h
-│   NeoStrifePlayerController.cpp
-│   NeoStrifePlayerController.h
-│   Projectile.cpp
-│   Projectile.h
-│
-├───Camera
-│       CameraShakeAttack.cpp
-│       CameraShakeAttack.h
-│       CameraShakeDamaged.cpp
-│       CameraShakeDamaged.h
-│       CameraShakeDeflect.cpp
-│       CameraShakeDeflect.h
-│
-├───Components
-│       CharacterComponent.cpp
-│       CharacterComponent.h
-│
-├───Damage
-│       BaseDamageType.cpp
-│       BaseDamageType.h
-│       DisableCardCCDamageType.cpp
-│       DisableCardCCDamageType.h
-│       NoneCCDamageType.cpp
-│       NoneCCDamageType.h
-│       SlowCCDamageType.cpp
-│       SlowCCDamageType.h
-│       StuntCCDamageType.cpp
-│       StuntCCDamageType.h
-│
-├───Global
-├───Interface
-│       InterfaceCharacter.cpp
-│       InterfaceCharacter.h
-│       InterfaceControlled.cpp
-│       InterfaceControlled.h
-│       InterfaceDamage.cpp
-│       InterfaceDamage.h
-│       InterfaceGameMode.cpp
-│       InterfaceGameMode.h
-│       InterfaceHUD.cpp
-│       InterfaceHUD.h
-│       InterfaceProjectile.cpp
-│       InterfaceProjectile.h
-│
-└───Library
-        LibraryCard.cpp
-        LibraryCard.h
-        LibraryFunction.cpp
-        LibraryFunction.h
+```yaml
+Showcase      : Fast-paced FPS built 100% in C++ without Blueprints in Unreal Engine
+Highlights    : Pure C++ Gameplay Framework, Card & CC Damage system, Interface-driven architecture
 ```
+
+<details>
+<summary><b>📸 View Screenshot Gallery (3)</b></summary>
 <br>
 
-**[⬅️ Back to Main Profile](https://github.com/XTripsy)**
+![Screenshot Neo Strife 1](gameplay-1.png)
+![Screenshot Neo Strife 2](gameplay-2.png)
+![Screenshot Neo Strife 3](gameplay-3.png)
+
+</details>
+
+---
+
+### Problem & Technical Outcome
+```yaml
+Problem        : Implementing full FPS gameplay, UI/HUD & card mechanics in Unreal Engine without Blueprints
+Implementation : Built pure C++ GameMode, HUD, UInterfaces & custom UDamageType subclasses from scratch
+Outcome        : Strengthened command of Unreal's C++ Gameplay Framework, header structure & decoupled interfaces
+```
+
+---
+
+### Architecture & Gameplay Systems
+```yaml
+Core Framework : 100% C++ Unreal Gameplay Framework (GameMode, PlayerController, Character, HUD)
+Combat & Cards : Card & DataCard system, custom Projectiles, and 5+ Crowd-Control DamageTypes
+Decoupling     : 6 Custom C++ UInterfaces (Character, Controlled, Damage, GameMode, HUD, Projectile)
+Polish & Art   : C++ CameraShake classes (Attack, Damaged, Deflect), Function Libraries & 2D Pixel Art
+```
+
+<details>
+<summary><b>📂 Inspect Script Architecture (<code>$ tree Source/NeoStrife</code>)</b></summary>
+
+```text
+├───Core (NeoStrifeGameMode, NeoStrifePlayerController, NeoStrifeCharacter, NeoStrifeHUD, Card, DataCard, Projectile)
+├───Camera (CameraShakeAttack, CameraShakeDamaged, CameraShakeDeflect)
+├───Components (CharacterComponent)
+├───Damage (BaseDamageType -> DisableCardCC, NoneCC, SlowCC, StuntCC)
+├───Interface (InterfaceCharacter, InterfaceControlled, InterfaceDamage, InterfaceGameMode, InterfaceHUD, InterfaceProjectile)
+└───Library (LibraryCard, LibraryFunction)
+```
+
+</details>
+
+---
+
+### Links & Media
+<pre>
+Full Video     : -
+Playable Build : -
+</pre>
+
+<br>
+
+[← cd ~/portfolio](../../README.md)

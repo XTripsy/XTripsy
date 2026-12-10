@@ -15,7 +15,6 @@ Timeline         : January 2026 – June 2026
 ```
 
 ### Visual Showcase
-<!-- GANTI DENGAN SCREENSHOT / GIF RESMI DARI HALAMAN STEAM ANDALAS -->
 ![Gameplay Showcase Andalas](andalas-showcase.png)
 
 ```yaml
@@ -25,11 +24,20 @@ Highlights    : Blueprint-to-C++ migration, State Tree + GAS companion AI, data-
 
 ---
 
+### Problem & Technical Outcome
+```yaml
+Problem        : Growing Blueprint complexity in character behaviors and risk of regressions across daily builds
+Implementation : Contributed to migrating core Companion systems to C++, linking State Tree with GAS & authoring tests
+Outcome        : Cleaner inheritance hierarchy, modular data-driven designer workflows & automated daily build verification
+```
+
+---
+
 ### Architecture & Engineering Contributions
 ```yaml
-C++ Migration  : Migrated core Companion Handler, class hierarchies & State Tree Tasks from Blueprint to C++
-AI & Behavior  : Integrated Unreal State Tree (decision-making) with Gameplay Ability System (action execution)
-Data-Driven    : Built Data Asset schemas & GameplayTag-driven UI/projectile bindings for designer workflows
+C++ Migration  : Contributed to migrating Companion Handler, class hierarchies & State Tree Tasks from Blueprint to C++
+AI & Behavior  : Integrated Unreal State Tree (decision-making) with Gameplay Ability System (GAS) following team standards
+Data-Driven    : Implemented Data Asset schemas & GameplayTag-driven UI/projectile bindings for designer workflows
 Gameplay Loop  : Extended modular Challenge System (Controller, Manager, Objective, State) for Vertical Slice
 Automated QA   : Authored C++ Unit Tests & Blueprint Functional Tests integrated into daily server builds
 ```
@@ -52,15 +60,6 @@ Automated QA   : Authored C++ Unit Tests & Blueprint Functional Tests integrated
 ```
 
 </details>
-
----
-
-### Technical Challenges & Solutions
-```yaml
-Challenge     : Growing Blueprint complexity in character behaviors and risk of regressions across daily builds
-Solution      : Migrated core systems to C++, decoupled AI decisions (State Tree) from actions (GAS) & added tests
-Result        : Cleaner inheritance hierarchy, data-driven designer workflows & automated daily build verification
-```
 
 ---
 

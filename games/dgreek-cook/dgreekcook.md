@@ -34,6 +34,15 @@ Highlights    : Ground-up modular framework (Singleton + State), scalable local 
 
 ---
 
+### Problem & Technical Outcome
+```yaml
+Problem        : Migrating an Unreal Engine game jam entry to Unity while supporting scalable local co-op
+Implementation : Implemented a modular C# framework with decoupled PlayerState & Kitchen station interfaces
+Outcome        : Improved runtime stability, reduced tight coupling & simplified multi-player state handling
+```
+
+---
+
 ### Architecture & Gameplay Systems
 ```yaml
 Core Patterns : Custom Modular Framework using Singleton, State Pattern & Interface Decoupling
@@ -67,18 +76,9 @@ Managers      : Centralized OrderManager, StageManager, KitchenSetManager, Obsta
 
 ---
 
-### Technical Challenges & Solutions
-```yaml
-Challenge     : Migrating an Unreal Engine game jam entry to Unity while supporting scalable local co-op
-Solution      : Architected a modular C# framework from scratch with decoupled PlayerState & Kitchen interfaces
-Result        : Improved runtime performance, eliminated tight coupling, and streamlined multi-player state handling
-```
-
----
-
 ### Links & Media
 <pre>
-Full Video     : <a href="https://youtu.be/LINK_VIDEO_DGREEK_COOK">https://youtu.be/LINK_VIDEO_DGREEK_COOK</a>
+Full Video     : -
 Playable Build : -
 </pre>
 

@@ -377,7 +377,7 @@ document.addEventListener('DOMContentLoaded', () => {
     } else if (norm === 'ls') {
       printLine(
         `<span class="t-accent">Pages :</span> home, cv, unreal, unity\n` +
-        `<span class="t-accent">Work  :</span> fluxprime, andalas, triple-shift, neo-strife, indekos, fish-and-fish, shooter, dgreek-cook, carnifall, duck, criminal\n` +
+        `<span class="t-accent">Work  :</span> fluxprime, andalas, triple-shift, neo-strife, indekos, fish-and-fish, dgreek-cook, carnifall, duck, criminal\n` +
         `<span class="t-accent">Links :</span> github, itchio, linkedin, email, discord`
       );
     } else if (norm === 'clear') {

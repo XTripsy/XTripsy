@@ -9,7 +9,7 @@ Context          : Professional Work (@RoleplayStudio)
 Platform         : PC (Windows)
 Engine           : Unity (Adventure Creator Integration)
 Language         : C#
-Role             : [Lead] Gameplay Systems Developer
+Role             : Gameplay Systems Developer
 Version Control  : Git
 Timeline         : April 2025 – November 2025
 ```
@@ -18,8 +18,8 @@ Timeline         : April 2025 – November 2025
 ![Gameplay GIF Indekos](indekos-gif.gif)
 
 ```yaml
-Showcase      : Narrative life-sim & adventure game re-architected for scalable quest & daily-life loops
-Highlights    : Scene-per-location architecture, dynamic prefab quest spawner, custom Singleton/State framework
+Showcase      : Narrative life-sim & adventure game restructured for modular quest & daily-life loops
+Highlights    : Scene-per-location architecture, dynamic prefab quest spawner, Adventure Creator integration
 ```
 
 <details>
@@ -32,11 +32,20 @@ Highlights    : Scene-per-location architecture, dynamic prefab quest spawner, c
 
 ---
 
+### Problem & Technical Outcome
+```yaml
+Problem        : Scene bloat and load bottlenecks caused by the legacy 'scene-per-quest' structure
+Implementation : Restructured to 'scene-per-location' with a dynamic prefab quest spawner & 4 Editor tools
+Outcome        : Reduced scene-loading overhead, unified single-player state flow & minimized designer asset duplication
+```
+
+---
+
 ### Architecture & Gameplay Systems
 ```yaml
 Core Patterns : Custom Singleton & Unified State Manager (16+ GameStates) with InputBridge & Encryption
-World & Quest : Re-architected from scene-per-quest to scene-per-location + dynamic prefab quest spawning
-Plugin Bridge : Seamless C# integration with Adventure Creator, NPC crowds, Day/Time cycle & SaveLoadManager
+World & Quest : Migrated from scene-per-quest to scene-per-location + dynamic prefab quest spawning
+Plugin Bridge : C# integration with Adventure Creator, NPC crowds, Day/Time cycle & SaveLoadManager
 Sub-Systems   : Modular mini-game state handlers, daily activity loops & custom Unity Editor tooling
 ```
 
@@ -61,15 +70,6 @@ Sub-Systems   : Modular mini-game state handlers, daily activity loops & custom 
 ```
 
 </details>
-
----
-
-### Technical Challenges & Solutions
-```yaml
-Challenge     : Severe performance bottlenecks and bloat caused by the legacy 'scene-per-quest' structure
-Solution      : Re-architected into a 'scene-per-location' model with dynamic script-driven prefab/quest spawning
-Result        : Eliminated scene-loading spikes, unified single-player state flow, and streamlined team workflow
-```
 
 ---
 

@@ -23,14 +23,25 @@ Highlights    : Component-based architecture, 18+ modular weapons, NavMesh enemy
 ```
 
 <details>
-<summary><b>📸 View Screenshot Gallery (3)</b></summary>
+<summary><b>📸 View Screenshot Gallery &amp; Gameplay Video</b></summary>
 <br>
+
+<video controls preload="metadata" src="criminal-gameplay.mp4"></video>
 
 ![Screenshot Criminal 1](gameplay-1.png)
 ![Screenshot Criminal 2](gameplay-2.png)
 ![Screenshot Criminal 3](gameplay-3.png)
 
 </details>
+
+---
+
+### Problem & Technical Outcome
+```yaml
+Problem        : Scaling 18+ distinct weapon behaviors, vehicle controls & AI on mobile hardware
+Implementation : Built a Component-Based architecture separating GunSystem, BulletSystem & AI modules
+Outcome        : Reusable weapon/character components with responsive mobile touch & IK aiming
+```
 
 ---
 
@@ -69,18 +80,9 @@ Meta Systems  : Character, Gun & Map selection systems with dynamic material/lig
 
 ---
 
-### Technical Challenges & Solutions
-```yaml
-Challenge     : Scaling 18+ distinct weapon behaviors, vehicle controls, and AI on mobile hardware
-Solution      : Built a Component-Based architecture separating GunSystem, BulletSystem, and AI modules
-Result        : Reusable weapon/character components with responsive mobile touch & IK aiming
-```
-
----
-
 ### Links & Media
 <pre>
-Full Video     : <a href="https://youtu.be/LINK_VIDEO_CRIMINAL">https://youtu.be/LINK_VIDEO_CRIMINAL</a>
+Full Video     : Included in gallery above (criminal-gameplay.mp4)
 Playable Build : -
 </pre>
 

@@ -15,18 +15,20 @@ Timeline         : October 2025 - November 2025
 ```
 
 ### Visual Showcase
-![Gameplay GIF Shooter](fish-and-fish-gif.gif)
-
 ```yaml
 Showcase      : Custom C++ OpenGL shooter decoupled from a backend GameAPI for networked state sync
 Highlights    : OpenGL graphics pipeline, ECS & design-pattern core loop, JSON data-driven levels
+Media Status  : Gameplay captures pending upload
 ```
 
-<details>
-<summary><b>📸 View Screenshot Gallery (0)</b></summary>
-<br>
-  
-</details>
+---
+
+### Problem & Technical Outcome
+```yaml
+Problem        : Keeping the OpenGL rendering and gameplay loop responsive while syncing state with a web API
+Implementation : Built a decoupled C++ core loop & ECS layer isolated from the Integration/ network module
+Outcome        : Clean separation of concerns between graphics/gameplay execution and external API communication
+```
 
 ---
 
@@ -67,18 +69,9 @@ Net Boundary  : Decoupled engine/game loop cleanly isolated from Integration/ & 
 
 ---
 
-### Technical Challenges & Solutions
-```yaml
-Challenge     : Keeping the OpenGL rendering and gameplay loop responsive while syncing state with a web API
-Solution      : Engineered a decoupled C++ core loop & ECS layer isolated from the Integration/ network module
-Result        : Clean separation of concerns between graphics/gameplay execution and external API communication
-```
-
----
-
 ### Links & Media
 <pre>
-Full Video     : <a href="https://youtu.be/LINK_VIDEO_SHOOTER">https://youtu.be/LINK_VIDEO_SHOOTER</a>
+Full Video     : -
 Playable Build : -
 </pre>
 

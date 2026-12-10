@@ -5,40 +5,41 @@
 
 <pre>
 <span class="t-accent">ADITYA MUHAMMAD IFANRUS</span> (XTripsy)
-<span class="t-key">Engine &amp; Gameplay Programmer</span> — C++ | C# | Unreal Engine 5 | Unity | OpenGL
+<span class="t-key">Gameplay Systems Programmer</span> — C++ | C# | Unreal Engine 5 | Unity | OpenGL
 Surabaya, Indonesia &bull; <a href="https://mail.google.com/mail/?view=cm&fs=1&to=epoch.aditya.flux@gmail.com" target="_blank">epoch.aditya.flux@gmail.com</a> &bull; Discord: itsadit
+<span class="t-key">Availability:</span> Full-Time Internship (Semester 8) / Junior Programmer (40 hrs/week)
 <a href="https://www.linkedin.com/in/aditya-muhammad-ifanrus-a55948332">LinkedIn</a> | <a href="https://aditya-muhammad-ifanrus.itch.io/">Itch.io</a> | <a href="https://github.com/XTripsy">GitHub</a> | <a href="https://xtripsy.github.io/XTripsy/">Web Portfolio</a>
-<span class="t-dim"><i>Tip: Press Ctrl+P (Save as PDF) to export a clean ATS-ready copy.</i></span>
+<button type="button" class="cv-print-btn" onclick="window.print()">Download / Save ATS PDF (Ctrl+P)</button>
 </pre>
 
 <h3>Summary</h3>
 <pre>
-Engine and Gameplay Programmer experienced in C++ and C# across Unreal Engine 5, Unity,
-and custom OpenGL architectures. Proven track record in commercial game production,
+Gameplay Systems Programmer experienced in C++ and C# across Unreal Engine 5, Unity,
+and custom OpenGL architectures. Hands-on background in commercial game production,
 Blueprint-to-C++ migration, Data-Oriented Design (DOD/SoA), and custom Editor tooling
-that accelerates designer workflows and stabilizes frame pacing.
+that supports designer workflows and maintains stable frame pacing.
 </pre>
 
 <h3>Experience</h3>
 <pre>
 <span class="t-accent">Busy Beaver Studio (PT. Berang Berang Sibuk)</span>               Jan 2026 – Jun 2026
 <span class="t-key">Game Programmer Intern</span> — <span class="t-hl">Andalas: Realms of Eternal Lights</span> (Unreal Engine 5 / C++)
- <span class="t-dim">├──</span> Migrated core Companion Handler, class hierarchies &amp; State Tree Tasks from Blueprint to C++
- <span class="t-dim">├──</span> Integrated Unreal State Tree (decision-making) with Gameplay Ability System (GAS)
- <span class="t-dim">├──</span> Built DataAsset &amp; GameplayTag schemas for modular crafting UI and projectile systems
+ <span class="t-dim">├──</span> Contributed to migrating core Companion Handler, class hierarchies &amp; State Tree Tasks from Blueprint to C++
+ <span class="t-dim">├──</span> Integrated Unreal State Tree (decision-making) with Gameplay Ability System (GAS) following team standards
+ <span class="t-dim">├──</span> Implemented DataAsset &amp; GameplayTag schemas for modular crafting UI and projectile systems
  <span class="t-dim">└──</span> Authored C++ Unit Tests &amp; Blueprint Functional Tests for daily builds (Perforce P4V / Diversion)
 
 <span class="t-accent">Roleplay Studio</span>                                            Apr 2025 – Nov 2025
-<span class="t-key">[Lead] Gameplay Systems Developer</span> — <span class="t-hl">Indekos</span> (Unity / C#)
- <span class="t-dim">├──</span> Re-architected commercial life-sim from scene-per-quest to scene-per-location architecture
- <span class="t-dim">├──</span> Engineered dynamic prefab quest spawner, SaveLoadManager with encryption &amp; 16+ GameStates
- <span class="t-dim">└──</span> Built 4 custom Unity Editor windows (GranularApply, PlayModeSave, HierarchyHighlighter)
+<span class="t-key">Gameplay Systems Developer</span> — <span class="t-hl">Indekos</span> (Unity / C#)
+ <span class="t-dim">├──</span> Restructured commercial life-sim from scene-per-quest to scene-per-location architecture to reduce load overhead
+ <span class="t-dim">├──</span> Implemented dynamic prefab quest spawner, SaveLoadManager with encryption &amp; 16+ GameStates
+ <span class="t-dim">└──</span> Created 4 custom Unity Editor windows (GranularApply, PlayModeSave, HierarchyHighlighter) for designer workflows
 
 <span class="t-accent">Aegis Studio</span>                                               Mar 2025 – Dec 2025
 <span class="t-key">Gameplay Systems Developer</span> — <span class="t-hl">D'Greek Cook</span> &amp; <span class="t-hl">Carnifall</span> (Unreal Engine / Unity C#)
- <span class="t-dim">├──</span> Developed Unreal Engine prototype for <b>D'Greek Cook</b> (GJ+ 24/25 Semi-Finalist &amp; Acceleration)
+ <span class="t-dim">├──</span> Collaborated on Unreal Engine prototype for <b>D'Greek Cook</b> (GJ+ 24/25 Semi-Finalist &amp; Acceleration)
  <span class="t-dim">├──</span> Rebuilt <b>D'Greek Cook</b> in Unity C# using decoupled Singleton + State + Interface for local co-op
- <span class="t-dim">└──</span> Eliminated runtime GC spikes in <b>Carnifall</b> via centralized ObjectPoolManager &amp; ScriptableObjects
+ <span class="t-dim">└──</span> Reduced runtime GC spikes in <b>Carnifall</b> via centralized ObjectPoolManager &amp; ScriptableObjects
 </pre>
 
 <h3>Selected Technical Projects</h3>
@@ -59,7 +60,7 @@ that accelerates designer workflows and stabilizes frame pacing.
 <h3>Education</h3>
 <pre>
 <span class="t-accent">Politeknik Elektronika Negeri Surabaya (PENS)</span>              2023 – Expected 2027
-<span class="t-key">D4 Game Technology (Teknologi Game)</span> — Undergraduate Student (Semester 7)
+<span class="t-key">D4 Game Technology (Teknologi Game)</span> — Final-Year Undergraduate (Entering Semester 8; theory coursework completed)
 </pre>
 
 <h3>Technical Skills</h3>
@@ -76,19 +77,19 @@ that accelerates designer workflows and stabilizes frame pacing.
 <div class="print-only">
   <div class="ats-header">
     <div class="ats-name">ADITYA MUHAMMAD IFANRUS</div>
-    <div class="ats-role">Engine &amp; Gameplay Programmer (C++ / C# | Unreal Engine 5 | Unity | OpenGL)</div>
+    <div class="ats-role">Gameplay Systems Programmer (C++ / C# | Unreal Engine 5 | Unity | OpenGL)</div>
     <p class="ats-contact">
-      Surabaya, Indonesia &bull; epoch.aditya.flux@gmail.com &bull; Discord: itsadit<br>
-      Portfolio: <a href="[https://xtripsy.github.io/XTripsy/](https://xtripsy.github.io/XTripsy/)">xtripsy.github.io/XTripsy</a> &bull;
-      GitHub: <a href="[https://github.com/XTripsy](https://github.com/XTripsy)">[github.com/XTripsy](https://github.com/XTripsy)</a> &bull;
-      LinkedIn: <a href="[https://www.linkedin.com/in/aditya-muhammad-ifanrus-a55948332](https://www.linkedin.com/in/aditya-muhammad-ifanrus-a55948332)">[linkedin.com/in/aditya-muhammad-ifanrus-a55948332](https://linkedin.com/in/aditya-muhammad-ifanrus-a55948332)</a> &bull;
-      Itch.io: <a href="[https://aditya-muhammad-ifanrus.itch.io/](https://aditya-muhammad-ifanrus.itch.io/)">aditya-muhammad-ifanrus.itch.io</a>
+      Surabaya, Indonesia &bull; epoch.aditya.flux@gmail.com &bull; Discord: itsadit &bull; Available: Full-Time Intern (Sem 8) / Junior (40 hrs/week)<br>
+      Portfolio: <a href="https://xtripsy.github.io/XTripsy/">xtripsy.github.io/XTripsy</a> &bull;
+      GitHub: <a href="https://github.com/XTripsy">github.com/XTripsy</a> &bull;
+      LinkedIn: <a href="https://www.linkedin.com/in/aditya-muhammad-ifanrus-a55948332">linkedin.com/in/aditya-muhammad-ifanrus-a55948332</a> &bull;
+      Itch.io: <a href="https://aditya-muhammad-ifanrus.itch.io/">aditya-muhammad-ifanrus.itch.io</a>
     </p>
   </div>
 
   <div class="ats-section">Professional Summary</div>
   <p class="ats-p">
-    Engine and Gameplay Programmer experienced in C++ and C# across Unreal Engine 5, Unity, and custom OpenGL architectures. Proven track record in commercial game production, Blueprint-to-C++ migration, Data-Oriented Design (DOD/SoA), and custom Editor tooling that accelerates designer workflows and stabilizes frame pacing.
+    Gameplay Systems Programmer experienced in C++ and C# across Unreal Engine 5, Unity, and custom OpenGL architectures. Hands-on background in commercial game production, Blueprint-to-C++ migration, Data-Oriented Design (DOD/SoA), and custom Editor tooling that supports designer workflows and maintains stable frame pacing.
   </p>
 
   <div class="ats-section">Experience</div>
@@ -99,9 +100,9 @@ that accelerates designer workflows and stabilizes frame pacing.
   </div>
   <div class="ats-sub">Game Programmer Intern — Andalas: Realms of Eternal Lights (Unreal Engine 5 / C++)</div>
   <ul class="ats-list">
-    <li>Migrated core Companion Handler, class hierarchies, and State Tree Tasks from Blueprint to C++ for scalable architecture.</li>
-    <li>Integrated Unreal State Tree (AI decision-making) with Gameplay Ability System (GAS) for modular ability execution.</li>
-    <li>Built DataAsset and GameplayTag schemas for data-driven crafting UI and projectile systems.</li>
+    <li>Contributed to migrating core Companion Handler, class hierarchies, and State Tree Tasks from Blueprint to C++ for scalable architecture.</li>
+    <li>Integrated Unreal State Tree (AI decision-making) with Gameplay Ability System (GAS) following team architecture standards.</li>
+    <li>Implemented DataAsset and GameplayTag schemas for data-driven crafting UI and projectile systems.</li>
     <li>Authored C++ Unit Tests and Blueprint Functional Tests for daily server builds using Perforce (P4V) and Diversion.</li>
   </ul>
 
@@ -109,11 +110,11 @@ that accelerates designer workflows and stabilizes frame pacing.
     <span class="ats-title">Roleplay Studio — Malang, Indonesia (Remote)</span>
     <span class="ats-date">Apr 2025 – Nov 2025</span>
   </div>
-  <div class="ats-sub">[Lead] Gameplay Systems Developer — Indekos (Unity / C#)</div>
+  <div class="ats-sub">Gameplay Systems Developer — Indekos (Unity / C#)</div>
   <ul class="ats-list">
-    <li>Re-architected a commercial life-simulation game from scene-per-quest to a scalable scene-per-location architecture.</li>
-    <li>Engineered a dynamic prefab quest spawner, encrypted SaveLoadManager, and 16+ structured GameStates.</li>
-    <li>Developed 4 custom Unity Editor windows (GranularApply, PlayModeSave, HierarchyHighlighter) to streamline team workflows.</li>
+    <li>Restructured a commercial life-simulation game from scene-per-quest to a modular scene-per-location architecture to reduce load overhead.</li>
+    <li>Implemented a dynamic prefab quest spawner, encrypted SaveLoadManager, and 16+ structured GameStates integrated with Adventure Creator.</li>
+    <li>Created 4 custom Unity Editor windows (GranularApply, PlayModeSave, HierarchyHighlighter) to streamline team designer workflows.</li>
   </ul>
 
   <div class="ats-row">
@@ -122,20 +123,9 @@ that accelerates designer workflows and stabilizes frame pacing.
   </div>
   <div class="ats-sub">Gameplay Systems Developer — D'Greek Cook &amp; Carnifall (Unreal Engine / Unity C#)</div>
   <ul class="ats-list">
-    <li>Built the initial Unreal Engine prototype for D'Greek Cook, advancing to the Global Game Jam Plus 24/25 Semi-Finals and Acceleration stage.</li>
-    <li>Re-engineered D'Greek Cook in Unity C# using decoupled Singleton, State, and Interface patterns for local co-op gameplay.</li>
-    <li>Eliminated runtime garbage collection spikes in Carnifall through a centralized ObjectPoolManager and ScriptableObject pipelines.</li>
-  </ul>
-
-  <div class="ats-row">
-    <span class="ats-title">Aegis Studio — Surabaya</span>
-    <span class="ats-date">Mar 2025 – Dec 2025</span>
-  </div>
-  <div class="ats-sub">Gameplay Systems Developer — D'Greek Cook &amp; Carnifall (Unreal Engine / Unity C#)</div>
-  <ul class="ats-list">
-    <li>Built the initial Unreal Engine prototype for D'Greek Cook, advancing to the Global Game Jam Plus 24/25 Semi-Finals and Acceleration stage.</li>
-    <li>Re-engineered D'Greek Cook in Unity C# using decoupled Singleton, State, and Interface patterns for local co-op gameplay.</li>
-    <li>Eliminated runtime garbage collection spikes in Carnifall through a centralized ObjectPoolManager and ScriptableObject pipelines.</li>
+    <li>Collaborated on the initial Unreal Engine prototype for D'Greek Cook, advancing to the Global Game Jam Plus 24/25 Semi-Finals and Acceleration stage.</li>
+    <li>Rebuilt D'Greek Cook in Unity C# using decoupled Singleton, State, and Interface patterns for local co-op gameplay.</li>
+    <li>Reduced runtime garbage collection spikes in Carnifall through a centralized ObjectPoolManager and ScriptableObject pipelines.</li>
   </ul>
 
   <div class="ats-section">Selected Technical Projects</div>
@@ -145,7 +135,7 @@ that accelerates designer workflows and stabilizes frame pacing.
     <span class="ats-date">2025 – 2026</span>
   </div>
   <ul class="ats-list">
-    <li>Built an ECS-inspired Data-Oriented Design (SoA) crowd runtime using AnimToTexture (VAT), ISMC batching, and 10 Hz quantized replication.</li>
+    <li>Developed an ECS-inspired Data-Oriented Design (SoA) crowd runtime using AnimToTexture (VAT), ISMC batching, and 10 Hz quantized replication.</li>
   </ul>
 
   <div class="ats-row">
@@ -153,7 +143,7 @@ that accelerates designer workflows and stabilizes frame pacing.
     <span class="ats-date">2025</span>
   </div>
   <ul class="ats-list">
-    <li>Engineered a 2D game engine from scratch using OpenGL, GLFW, GLM, and ImGui with an Entity Component System (ECS) and JSON level serialization.</li>
+    <li>Implemented a 2D game engine from scratch using OpenGL, GLFW, GLM, and ImGui with an Entity Component System (ECS) and JSON level serialization.</li>
   </ul>
 
   <div class="ats-row">
@@ -161,7 +151,7 @@ that accelerates designer workflows and stabilizes frame pacing.
     <span class="ats-date">Jan 2025 – Feb 2025</span>
   </div>
   <ul class="ats-list">
-    <li>Built an entire FPS combat loop, custom HUD, UInterfaces, and crowd-control damage system in pure C++ with zero Blueprints.</li>
+    <li>Implemented an FPS combat loop, custom HUD, UInterfaces, and crowd-control damage system in pure C++ without Blueprints.</li>
   </ul>
 
   <div class="ats-section">Education</div>
@@ -169,7 +159,7 @@ that accelerates designer workflows and stabilizes frame pacing.
     <span class="ats-title">Politeknik Elektronika Negeri Surabaya (PENS) — Surabaya, Indonesia</span>
     <span class="ats-date">2023 – Expected 2027</span>
   </div>
-  <div class="ats-sub">D4 Game Technology (Teknologi Game) — Undergraduate Student (Semester 7)</div>
+  <div class="ats-sub">D4 Game Technology (Teknologi Game) — Final-Year Undergraduate (Entering Semester 8; theory coursework completed)</div>
 
   <div class="ats-section">Honors, Competitions &amp; Bootcamps</div>
   <ul class="ats-list">

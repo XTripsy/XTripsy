@@ -1,139 +1,84 @@
-# 🎮 Project: Indekos
----
+[← cd ~/portfolio](../../README.md)
 
-## 🎥 Gameplay Showcase
+# `$ cat ~/games/indekos.md`
 
+```yaml
+Project          : Indekos
+Status           : Commercial Rebuild
+Context          : Professional Work (@RoleplayStudio)
+Platform         : PC (Windows)
+Engine           : Unity (Adventure Creator Integration)
+Language         : C#
+Role             : Gameplay Systems Developer
+Version Control  : Git
+Timeline         : April 2025 – November 2025
+```
+
+### Visual Showcase
 ![Gameplay GIF Indekos](indekos-gif.gif)
 
+```yaml
+Showcase      : Narrative life-sim & adventure game restructured for modular quest & daily-life loops
+Highlights    : Scene-per-location architecture, dynamic prefab quest spawner, Adventure Creator integration
+```
+
+<details>
+<summary><b>📸 View Screenshot Gallery (1)</b></summary>
 <br>
 
-## 📺 Full Gameplay Video
+![Screenshot Indekos 1](indekos-credits.png)
 
-**-**
+</details>
 
-<br>
+---
 
-## 📸 Screenshot Gallery
-### Gameplay:
-![Screenshot Indeoks 1](indekos-credits.png)
+### Problem & Technical Outcome
+```yaml
+Problem        : Scene bloat and load bottlenecks caused by the legacy 'scene-per-quest' structure
+Implementation : Restructured to 'scene-per-location' with a dynamic prefab quest spawner & 4 Editor tools
+Outcome        : Reduced scene-loading overhead, unified single-player state flow & minimized designer asset duplication
+```
 
-### Source Code:
+---
+
+### Architecture & Gameplay Systems
+```yaml
+Core Patterns : Custom Singleton & Unified State Manager (16+ GameStates) with InputBridge & Encryption
+World & Quest : Migrated from scene-per-quest to scene-per-location + dynamic prefab quest spawning
+Plugin Bridge : C# integration with Adventure Creator, NPC crowds, Day/Time cycle & SaveLoadManager
+Sub-Systems   : Modular mini-game state handlers, daily activity loops & custom Unity Editor tooling
+```
+
+<details>
+<summary><b>📂 Inspect Script Architecture (<code>$ tree Assets/Scripts</code>)</b></summary>
+
 ```text
-│
 ├───core
-│   │   AudioManager.cs
-│   │   CharacterManager.cs
-│   │   CheatManager.cs
-│   │   ChitChatManager.cs
-│   │   ComponentManager.cs
-│   │   DateTimeManager.cs
-│   │   FootstepEvent.cs
-│   │   GameManager.cs
-│   │   InputManager.cs
-│   │   LevelManager.cs
-│   │   QuestManager.cs
-│   │   SaveLoadManager.cs
-│   │   StoryManager.cs
-│   │   StudyManager.cs
-│   │   UIManager.cs
-│   │
-│   ├───additional
-│   │       Encryption.cs
-│   │       ReadmeIndekos.cs
-│   │       TriggerAction.cs
-│   │       TriggerDestroyAction.cs
-│   │       TriggerDialogueNPC.cs
-│   │       TriggerDoor.cs
-│   │       TriggerInput.cs
-│   │       TriggerInputChitChat.cs
-│   │       TriggerInputDestroy.cs
-│   │       TriggerManager.cs
-│   │       TriggerSleep.cs
-│   │
+│   ├───Managers (Audio, Character, Component, DateTime, Game, Input, Level, Quest, SaveLoad, Story, UI)
+│   ├───additional (Encryption, TriggerManager, BaseTriggers: Action, Dialogue, Door, Input, Rest)
 │   └───pattern
 │       │   singleton.cs
-│       │
-│       ├───input
-│       │       InputBridge.cs
-│       │
-│       └───state
-│           │   GameState.cs
-│           │   stateinterface.cs
-│           │
-│           └───game state
-│                   BookState.cs
-│                   CutsceneState.cs
-│                   GameplayState.cs
-│                   GuitarFinalState.cs
-│                   GuitarState.cs
-│                   MainMenuState.cs
-│                   MapState.cs
-│                   MingsutState.cs
-│                   MinimarketState.cs
-│                   NextDayState.cs
-│                   NoneState.cs
-│                   OpeningState.cs
-│                   PauseState.cs
-│                   SelectCharacterState.cs
-│                   StudyState.cs
-│                   TarotState.cs
-│
-├───editor
-│   │   ComponentSaveListWindow.cs
-│   │   GranularApplyWindow.cs
-│   │   HierarchyHighlighter.cs
-│   │   PlayModeSave.cs
-│   │
-│   ├───data
-│   │       HierarchyHighlighter.json
-│   │
-│
+│       ├───input (InputBridge)
+│       └───state (GameState, stateinterface -> Gameplay, Cutscene, MiniGameStates, ActivityStates, NextDay, Pause)
+├───editor (ComponentSaveListWindow, GranularApplyWindow, HierarchyHighlighter, PlayModeSave)
 └───system
-    │
-    ├───audio
-    │       BGM.cs
-    │       SFX.cs
-    │
-    ├───loading
-    │       LoadingController.cs
-    │
-    ├───MiniGame
-    │   │
-    │   ├───Gitar
-    │   │       DataGuitar.asset
-    │   │       GuitarData.cs
-    │   │
-    │   ├───guitar final
-    │   │       DataGuitarFinal.asset
-    │   │       GuitarFinalData.cs
-    │   │       GuitarFinalNote.cs
-    │   │
-    │   └───Mingsut
-    ├───minimap
-    │       MiniMapController.cs
-    │
-    ├───NPC
-    │       Crowd.cs
-    │       NpcController.cs
-    │
-    ├───Quest
-    │       Quest.cs
-    │       QuestController.cs
-    │       questcontrollerinterface.cs
-    │       UiQuestSystem.cs
-    │
-    ├───Scene
-    │       DayController.cs
-    │
-    ├───tarot
-    │       TarotBook.cs
-    │
-    ├───Time
-    └───UI
-        │   ButtonHover.cs
-        │   date-ui.meta
-        │   UIBindSystem.cs
+    ├───audio & loading (BGM, SFX, LoadingController)
+    ├───MiniGames (Modular Rhythm & Interactive Mini-Game Controllers)
+    ├───NPC & World (Crowd, NpcController, MiniMapController, DayCycleController)
+    ├───Quest (Quest, QuestController, questcontrollerinterface, UiQuestSystem)
+    └───UI (ButtonHover, UIBindSystem)
 ```
+
+</details>
+
+---
+
+### Links & Media
+<pre>
+Steam Page     : <a href="https://store.steampowered.com/app/3161550/Indekos/">Steam Store (Indekos)</a>
+Full Video     : -
+</pre>
+
 <br>
 
-**[⬅️ Back to Main Profile](https://github.com/XTripsy)**
+[← cd ~/portfolio](../../README.md)

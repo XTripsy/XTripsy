@@ -29,9 +29,18 @@ Highlights    : Unreal Gameplay Framework, Behavior Tree enemy AI, custom 3D mod
 ![Screenshot Duck 1](gameplay-1.png)
 ![Screenshot Duck 2](gameplay-10.png)
 ![Screenshot Duck 3](gameplay-11.png)
-![Screenshot Duck 3](gameplay-6.png)
+![Screenshot Duck 4](gameplay-6.png)
 
 </details>
+
+---
+
+### Problem & Technical Outcome
+```yaml
+Problem        : Learning Unreal Engine workflows, 3D asset integration & AI logic as a solo developer
+Implementation : Leveraged Unreal Gameplay Framework with modular Blueprint Interfaces and Behavior Trees
+Outcome        : Delivered a complete 3D platformer with responsive controls, custom assets & dynamic enemy AI
+```
 
 ---
 
@@ -62,18 +71,9 @@ World & Art   : Custom 3D environment/character modeling, platforming obstacles 
 
 ---
 
-### Technical Challenges & Solutions
-```yaml
-Challenge     : Learning Unreal Engine workflows, 3D asset creation, and AI logic from scratch as a solo dev
-Solution      : Leveraged Unreal Gameplay Framework with modular Blueprint Interfaces and Behavior Trees
-Result        : Delivered a complete 3D platformer with responsive controls, custom assets, and dynamic AI
-```
-
----
-
 ### Links & Media
 <pre>
-Full Video     : <a href="https://youtu.be/LINK_VIDEO_DUCK">https://youtu.be/LINK_VIDEO_DUCK</a>
+Full Video     : -
 Playable Build : -
 </pre>
 

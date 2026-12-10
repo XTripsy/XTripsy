@@ -1,42 +1,51 @@
 <a href="../README.md">&larr; cd ~/portfolio (Full Archive)</a>
 
-<h1><code>$ cat ~/pitches/unity-indie.md</code></h1>
+<h1><code>$ cat ~/pitches/unity.md</code></h1>
 
-<pre>
-<span class="t-user">xtripsy@github</span><span class="t-dim">:</span><span class="t-path">~/pitches/unity-indie</span>$ whoami --target="Indie Game Studio (Unity)"
+<pre class="mobile-wrap">
+<span class="t-user">xtripsy@github</span><span class="t-dim">:</span><span class="t-path">~/pitches/unity</span>$ whoami --target="Unity Game Studio"
 <span class="t-dim">.
 ├──</span> <span class="t-key">Candidate</span>    <span class="t-dim">—</span> <span class="t-accent">Aditya Muhammad Ifanrus</span> (XTripsy)
-<span class="t-dim">├──</span> <span class="t-key">Role Pitch</span>   <span class="t-dim">—</span> Systems &amp; Gameplay C# Programmer (Unity)
-<span class="t-dim">├──</span> <span class="t-key">Track Record</span> <span class="t-dim">—</span> Commercial Lead Systems Dev (@RoleplayStudio) &amp; Co-op Systems (@AegisStudio)
-<span class="t-dim">├──</span> <span class="t-key">Core Value</span>   <span class="t-dim">—</span> Scalable C# architecture, custom Editor tooling &amp; zero-spike runtime optimization
-<span class="t-dim">└──</span> <span class="t-key">Availability</span> <span class="t-dim">—</span> Full-time / Contract (Ready to join)
+<span class="t-dim">├──</span> <span class="t-key">Role Pitch</span>   <span class="t-dim">—</span> Gameplay Systems C# Programmer (Unity)
+<span class="t-dim">├──</span> <span class="t-key">Track Record</span> <span class="t-dim">—</span> Commercial Gameplay Systems (@RoleplayStudio), Team Prototypes (@AegisStudio) &amp; UE5 Intern (@BusyBeaverStudio)
+<span class="t-dim">├──</span> <span class="t-key">Core Value</span>   <span class="t-dim">—</span> Modular C# state systems, designer Editor tooling &amp; low-GC runtime optimization
+<span class="t-dim">├──</span> <span class="t-key">Availability</span> <span class="t-dim">—</span> Full-Time Internship (Semester 8) / Junior Full-Time (40 hrs/week, theory coursework completed)
+<span class="t-dim">└──</span> <span class="t-key">Resume</span>       <span class="t-dim">—</span> <a href="../cv.md"><b>View / Save ATS PDF CV</b></a>
 </pre>
 
-<h3>Solving Indie Unity Bottlenecks</h3>
+<h3>Selected Relevant Projects (Curated)</h3>
+
+<pre>
+<span class="t-user">xtripsy@github</span><span class="t-dim">:</span><span class="t-path">~/pitches/unity</span>$ tree -L 1
+<span class="t-dim">.
+├──</span> <a href="../games/indekos/indekos.md"><b>Indekos/</b></a>          <span class="t-hl">[Unity C#]</span>    Gameplay Systems Dev   <span class="t-dim">—</span> Scene-per-location, quest spawner &amp; Editor tools
+<span class="t-dim">├──</span> <a href="../games/carnifall/carnifall.md"><b>Carnifall/</b></a>        <span class="t-hl">[Unity C#]</span>    Systems &amp; Gameplay     <span class="t-dim">—</span> Unified FSM, turret AI &amp; object pooling
+<span class="t-dim">└──</span> <a href="../games/andalas/andalas.md"><b>Andalas/</b></a>          <span class="t-hl">[Unreal C++]</span>  Game Programmer Intern <span class="t-dim">—</span> Cross-engine commercial production &amp; QA tests
+</pre>
+
+<h3>How I Support Engineering Teams</h3>
 
 <pre>
 <span class="t-accent">[01] Scene Bloat &amp; Slow Designer Iteration</span>
  <span class="t-dim">├──</span> <span class="t-key">Studio Pain</span> <span class="t-dim">:</span> Designers blocked by scene conflicts and manual hierarchy setup on growing projects
- <span class="t-dim">└──</span> <span class="t-key">My Proof</span>    <span class="t-dim">:</span> Re-architected <span class="t-hl">Indekos</span> to <b>scene-per-location</b> + built 4 custom Unity Editor windows
+ <span class="t-dim">└──</span> <span class="t-key">My Proof</span>    <span class="t-dim">:</span> Restructured <span class="t-hl">Indekos</span> to <b>scene-per-location</b> + created 4 custom Unity Editor windows
 
-<span class="t-accent">[02] Tightly Coupled Gameplay &amp; Co-op Regressions</span>
- <span class="t-dim">├──</span> <span class="t-key">Studio Pain</span> <span class="t-dim">:</span> Spaghettified scripts breaking existing mechanics during rapid prototyping or multiplayer
- <span class="t-dim">└──</span> <span class="t-key">My Proof</span>    <span class="t-dim">:</span> Engineered decoupled <b>State + Interface</b> frameworks across <span class="t-hl">Dgreek-Cook</span> &amp; <span class="t-hl">Carnifall</span>
+<span class="t-accent">[02] Frame Drops &amp; GC Spikes in Action Loops</span>
+ <span class="t-dim">├──</span> <span class="t-key">Studio Pain</span> <span class="t-dim">:</span> Frequent Instantiate/Destroy calls causing runtime stutters on mid-to-low spec hardware
+ <span class="t-dim">└──</span> <span class="t-key">My Proof</span>    <span class="t-dim">:</span> Implemented centralized <b>ObjectPoolManager</b> &amp; <b>ScriptableObject</b> pipelines in <span class="t-hl">Carnifall</span>
 
-<span class="t-accent">[03] Frame Drops &amp; GC Spikes in Action Loops</span>
- <span class="t-dim">├──</span> <span class="t-key">Studio Pain</span> <span class="t-dim">:</span> Frequent Instantiate/Destroy calls causing runtime stutters on mid-to-low spec PCs
- <span class="t-dim">└──</span> <span class="t-key">My Proof</span>    <span class="t-dim">:</span> Built centralized <b>ObjectPoolManager</b> &amp; <b>ScriptableObject</b> data pipelines in <span class="t-hl">Carnifall</span>
+<span class="t-accent">[03] Tightly Coupled Gameplay &amp; Cross-Engine Readiness</span>
+ <span class="t-dim">├──</span> <span class="t-key">Studio Pain</span> <span class="t-dim">:</span> Coupled scripts breaking mechanics during rapid iteration or multi-developer production
+ <span class="t-dim">└──</span> <span class="t-key">My Proof</span>    <span class="t-dim">:</span> Built decoupled <b>State + Interface</b> frameworks (<span class="t-hl">Dgreek-Cook</span>) &amp; shipped commercial C++ systems (<span class="t-hl">Andalas</span>)
 </pre>
 
-<h3>Selected Relevant Projects</h3>
+<h3>Visual Previews</h3>
 
-<pre>
-<span class="t-user">xtripsy@github</span><span class="t-dim">:</span><span class="t-path">~/pitches/unity-indie</span>$ tree -L 1
-<span class="t-dim">.
-├──</span> <a href="../games/indekos/indekos.md"><b>Indekos/</b></a>          <span class="t-hl">[Unity C#]</span>  Lead Systems Dev   <span class="t-dim">—</span> Scene-per-location, quest spawner &amp; Editor tools
-<span class="t-dim">├──</span> <a href="../games/dgreek-cook/dgreekcook.md"><b>Dgreek-Cook/</b></a>      <span class="t-hl">[Unity C#]</span>  Gameplay Systems   <span class="t-dim">—</span> Local co-op FSM &amp; interface-driven stations
-<span class="t-dim">└──</span> <a href="../games/carnifall/carnifall.md"><b>Carnifall/</b></a>        <span class="t-hl">[Unity C#]</span>  Systems &amp; Gameplay <span class="t-dim">—</span> Unified FSM, turret AI &amp; object pooling
-</pre>
+<p><b>Indekos (Unity C# — Commercial Life-Sim)</b></p>
+<p><a href="../games/indekos/indekos.md"><img src="../games/indekos/indekos-gif.gif" alt="Indekos Gameplay" loading="lazy"></a></p>
+
+<p><b>Carnifall (Unity C# — Wave Arena Combat &amp; Object Pooling)</b></p>
+<p><a href="../games/carnifall/carnifall.md"><img src="../games/carnifall/carnifall-gif.gif" alt="Carnifall Gameplay" loading="lazy"></a></p>
 
 <h3>Let's Connect</h3>
 

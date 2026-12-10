@@ -34,6 +34,15 @@ Highlights    : Unified state management, turret placement, object-pooled projec
 
 ---
 
+### Problem & Technical Outcome
+```yaml
+Problem        : Input conflicts across Gameplay, BuildTurret & Pause states plus GC spikes from frequent projectiles
+Implementation : Implemented unified GameState/PlayerState FSMs & a centralized ObjectPoolManager with ScriptableObjects
+Outcome        : Isolated player actions per state context and reduced runtime instantiation allocation spikes
+```
+
+---
+
 ### Architecture & Gameplay Systems
 ```yaml
 Core Patterns : Unified State Manager (Singleton + State), Observer, Factory, Decorator
@@ -71,15 +80,6 @@ Player & TPS  : Decoupled TPSCamera, InputManager, PlayerSkills, Fire & Grenade 
 ```
 
 </details>
-
----
-
-### Technical Challenges & Solutions
-```yaml
-Challenge     : Input conflicts across Gameplay, BuildTurret & Pause states + GC spikes from projectiles
-Solution      : Unified GameState & PlayerState via Singleton FSM + centralized ObjectPoolManager
-Result        : Strictly gated player actions per state context & eliminated runtime instantiation lag
-```
 
 ---
 
