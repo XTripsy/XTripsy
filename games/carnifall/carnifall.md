@@ -37,8 +37,8 @@ Highlights    : Unified state management, turret placement, object-pooled projec
 ### Problem & Technical Outcome
 ```yaml
 Problem        : Input conflicts across Gameplay, BuildTurret & Pause states plus GC spikes from frequent projectiles
-Implementation : Implemented unified GameState/PlayerState FSMs & a centralized ObjectPoolManager with ScriptableObjects
-Outcome        : Isolated player actions per state context and reduced runtime instantiation allocation spikes
+Implementation : Implemented unified 5-state GameState/PlayerState FSMs & centralized ObjectPoolManager (3 enemy, 3 turret types)
+Outcome        : Isolated player actions across all 5 states and reduced runtime GC allocation spikes from projectiles/enemies
 ```
 
 ---

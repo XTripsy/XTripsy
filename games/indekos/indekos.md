@@ -35,8 +35,8 @@ Highlights    : Scene-per-location architecture, dynamic prefab quest spawner, A
 ### Problem & Technical Outcome
 ```yaml
 Problem        : Scene bloat and load bottlenecks caused by the legacy 'scene-per-quest' structure
-Implementation : Restructured to 'scene-per-location' with a dynamic prefab quest spawner & 4 Editor tools
-Outcome        : Reduced scene-loading overhead, unified single-player state flow & minimized designer asset duplication
+Implementation : Restructured to 'scene-per-location' with a dynamic prefab quest spawner & 4 Editor windows
+Outcome        : Reduced scene-loading overhead, unified 16+ GameStates & minimized designer asset duplication
 ```
 
 ---

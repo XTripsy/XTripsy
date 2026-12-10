@@ -36,7 +36,7 @@
 
 <span class="t-accent">[03] Tightly Coupled Gameplay &amp; Cross-Engine Readiness</span>
  <span class="t-dim">├──</span> <span class="t-key">Studio Pain</span> <span class="t-dim">:</span> Coupled scripts breaking mechanics during rapid iteration or multi-developer production
- <span class="t-dim">└──</span> <span class="t-key">My Proof</span>    <span class="t-dim">:</span> Built decoupled <b>State + Interface</b> frameworks (<span class="t-hl">Dgreek-Cook</span>) &amp; shipped commercial C++ systems (<span class="t-hl">Andalas</span>)
+ <span class="t-dim">└──</span> <span class="t-key">My Proof</span>    <span class="t-dim">:</span> Built decoupled <b>State + Interface</b> frameworks (<span class="t-hl">Dgreek-Cook</span>) &amp; contributed to commercial C++ production (<span class="t-hl">Andalas</span>)
 </pre>
 
 <h3>Visual Previews</h3>
