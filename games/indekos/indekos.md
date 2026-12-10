@@ -10,7 +10,7 @@ Platform         : PC (Windows)
 Engine           : Unity (Adventure Creator Integration)
 Language         : C#
 Role             : Gameplay Systems Developer
-Version Control  : Git
+Version Control  : Unity Version Control (Plastic SCM)
 Timeline         : April 2025 – November 2025
 ```
 

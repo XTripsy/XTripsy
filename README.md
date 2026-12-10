@@ -3,7 +3,7 @@
 <span class="t-dim">.</span>
 <span class="t-dim">├──</span> <span class="t-key">Name</span>         <span class="t-dim">—</span> <span class="t-accent">Aditya Muhammad Ifanrus</span> (XTripsy)
 <span class="t-dim">├──</span> <span class="t-key">Role</span>         <span class="t-dim">—</span> Gameplay Systems Programmer
-<span class="t-dim">├──</span> <span class="t-key">Stack</span>        <span class="t-dim">—</span> C++, C# | Unreal Engine 5, Unity, OpenGL | Perforce, Git
+<span class="t-dim">├──</span> <span class="t-key">Stack</span>        <span class="t-dim">—</span> C++, C# | Unreal Engine 5, Unity, OpenGL | Perforce, Unity VCS, Git
 <span class="t-dim">├──</span> <span class="t-key">Focus</span>        <span class="t-dim">—</span> Modular gameplay frameworks, data-oriented systems &amp; optimization
 <span class="t-dim">├──</span> <span class="t-key">Availability</span> <span class="t-dim">—</span> Full-Time Internship (Semester 8) / Junior Programmer (40 hrs/week)
 <span class="t-dim">├──</span> <span class="t-key">Quick Links</span>  <span class="t-dim">—</span> <a href="cv.md"><b>CV (View / Save PDF)</b></a> <span class="t-dim">|</span> <a href="pitches/unreal.md"><b>Unreal Pitch</b></a> <span class="t-dim">|</span> <a href="pitches/unity.md"><b>Unity Pitch</b></a>
@@ -30,7 +30,7 @@
 </pre>
 
 <div align="center" class="neofetch-wrap">
-  <p><small><i>Public R&amp;D repositories only — commercial studio work (Andalas, Indekos) is hosted on private Perforce/Git servers.</i></small></p>
+  <p><small><i>Public R&amp;D repositories only — commercial studio work (Andalas, Indekos) is hosted on private Perforce / Unity Version Control servers.</i></small></p>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="dark_mode.svg">
     <img alt="XTripsy GitHub Profile" src="light_mode.svg" width="900" height="505" loading="eager">

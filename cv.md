@@ -68,7 +68,7 @@ that supports designer workflows and maintains stable frame pacing.
 <span class="t-key">Languages</span>       <span class="t-dim">:</span> C++, C#, GDScript, Python, JavaScript, JSON, GLSL/HLSL
 <span class="t-key">Engines &amp; APIs</span>  <span class="t-dim">:</span> Unreal Engine 5 (GAS, State Tree, StructUtils), Unity, Godot, OpenGL (GLFW, GLM, ImGui)
 <span class="t-key">Architecture</span>    <span class="t-dim">:</span> ECS, Data-Oriented Design (SoA), State Machine, Observer, Factory, Object Pooling
-<span class="t-key">Tools &amp; VCS</span>     <span class="t-dim">:</span> JetBrains Rider, Visual Studio, VS Code, Git, Perforce (P4V), Diversion
+<span class="t-key">Tools &amp; VCS</span>     <span class="t-dim">:</span> JetBrains Rider, Visual Studio, VS Code, Git, Perforce (P4V), Unity Version Control, Diversion
 </pre>
 
 <a href="README.md">&larr; cd ~/portfolio</a>
@@ -174,6 +174,6 @@ that supports designer workflows and maintains stable frame pacing.
     <li><strong>Languages:</strong> C++, C#, GDScript, Python, JavaScript, JSON, GLSL/HLSL</li>
     <li><strong>Engines &amp; Frameworks:</strong> Unreal Engine 5 (GAS, State Tree, StructUtils), Unity, Godot, OpenGL (GLFW, GLM, ImGui)</li>
     <li><strong>Architecture &amp; Patterns:</strong> Entity Component System (ECS), Data-Oriented Design (SoA), Finite State Machine, Observer, Factory, Object Pooling</li>
-    <li><strong>Tools &amp; Version Control:</strong> JetBrains Rider, Visual Studio, VS Code, Git, Perforce (P4V), Diversion</li>
+    <li><strong>Tools &amp; Version Control:</strong> JetBrains Rider, Visual Studio, VS Code, Git, Perforce (P4V), Unity Version Control, Diversion</li>
   </ul>
 </div>

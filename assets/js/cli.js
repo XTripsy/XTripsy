@@ -162,7 +162,7 @@ document.addEventListener('DOMContentLoaded', () => {
     { cmd: '/open/andalas', desc: 'UE5 C++ commercial intern project' },
     { cmd: '/open/triple-shift', desc: 'Custom OpenGL C++ 2D ECS engine' },
     { cmd: '/open/neo-strife', desc: 'Pure C++ FPS & card CC system' },
-    { cmd: '/open/indekos', desc: 'Unity commercial life-sim lead dev' },
+    { cmd: '/open/indekos', desc: 'Unity commercial life-sim systems dev' },
     { cmd: '/open/fish-and-fish', desc: 'OpenGL C++ custom loop & ECS' },
     { cmd: '/open/dgreek-cook', desc: 'Co-op cooking FSM (UE & Unity)' },
     { cmd: '/open/carnifall', desc: 'Tower defense FSM & pooling' },
