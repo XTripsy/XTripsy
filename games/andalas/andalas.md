@@ -67,6 +67,7 @@ Automated QA   : Authored C++ Unit Tests & Blueprint Functional Tests integrated
 <pre>
 Steam Page     : <a href="https://store.steampowered.com/app/3367720/ANDALAS_Realms_of_Eternal_Lights/">Steam Store (Andalas: Realms of Eternal Lights)</a>
 Studio         : Busy Beaver Studio (PT. Berang Berang Sibuk)
+Source Code    : Private Studio Repository (NDA)
 </pre>
 
 <br>

@@ -76,6 +76,7 @@ Sub-Systems   : Modular mini-game state handlers, daily activity loops & custom 
 ### Links & Media
 <pre>
 Steam Page     : <a href="https://store.steampowered.com/app/3161550/Indekos/">Steam Store (Indekos)</a>
+Source Code    : Private Studio Repository (NDA)
 Full Video     : -
 </pre>
 

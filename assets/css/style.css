@@ -59,6 +59,10 @@ p {
   margin: 10px 0;
 }
 
+.neofetch-wrap p {
+  text-align: center;
+}
+
 ul, ol {
   padding-left: 24px;
   padding-right: 6px;
@@ -486,12 +490,16 @@ pre.zebra-enabled {
     border-bottom: 1px solid #9ca3af;
     padding-bottom: 2px;
     margin: 10px 0 5px;
+    break-after: avoid;
+    page-break-after: avoid;
   }
   .ats-row {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
     margin-top: 5px;
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
   .ats-title {
     font-weight: 700;
